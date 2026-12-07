@@ -246,17 +246,38 @@
       cursor: progress;
     }
 
-    /* Hero: Architectural offset split */
     .hero {
-      padding: 56px 0 64px;
-      border-bottom: 1px solid var(--border-panel);
-      background: var(--bg-canvas);
+      position: relative;
+      isolation: isolate;
+      padding: clamp(42px, 7vw, 100px) 0 clamp(36px, 6vw, 80px);
+      background: radial-gradient(
+        ellipse at 92% 20%,
+        light-dark(
+          color-mix(in srgb, var(--accent-fill) 9%, transparent),
+          color-mix(in srgb, var(--accent-fill) 20%, transparent)
+        ),
+        transparent 56%
+      );
+    }
+
+    .hero::before {
+      --hero-grid-line: color-mix(in srgb, var(--text-primary) 11%, transparent);
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 42%;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse at 86% 37%, #000, transparent 72%);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 68px);
       align-items: end;
     }
 
@@ -268,13 +289,14 @@
     }
 
     h1 {
-      margin: 0 0 18px;
+      margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(2.25rem, 3.8vw, 3.3rem);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
+      font-size: clamp(2.35rem, 6vw, 5.2rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
       font-weight: 700;
-      max-width: 20ch;
+      max-width: 16ch;
+      text-wrap: balance;
       color: var(--text-primary);
     }
 
@@ -292,77 +314,178 @@
       gap: 12px;
     }
 
-    .ledger {
-      background: var(--bg-surface);
+    .portfolio {
+      padding: 0 0 clamp(48px, 7vw, 88px);
+      border-bottom: 1px solid var(--border-panel);
+    }
+
+    .portfolio h2 {
+      margin: 0 0 20px;
+      font-size: clamp(1.7rem, 3.4vw, 3rem);
+      letter-spacing: -0.035em;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .case-card {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-width: 0;
       border: 1px solid var(--border-panel);
-      border-top-color: var(--accent-fill);
       border-radius: var(--radius);
-    }
-
-    .ledger-head {
-      padding: 14px 18px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-sans);
-      font-size: 0.92rem;
-      font-weight: 600;
+      background: var(--bg-surface);
       color: var(--text-primary);
-    }
-
-    .ledger-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ledger-link {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px 14px;
-      padding: 14px 18px;
       text-decoration: none;
-      color: var(--text-primary);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background-color 160ms var(--ease-enter), box-shadow 160ms var(--ease-enter);
+      transition: background-color 160ms var(--ease-enter), border-color 160ms var(--ease-enter), box-shadow 160ms var(--ease-enter);
     }
 
-    .ledger-link:is(:focus-visible, :active) {
-      background: color-mix(in srgb, var(--bg-surface), var(--accent-fill) 24%);
-      box-shadow: inset 3px 0 var(--accent-fill);
+    .case-card:is(:focus-visible, :active) {
+      background: color-mix(in srgb, var(--bg-surface), var(--accent-fill) 8%);
+      border-color: var(--accent-border);
+      box-shadow: inset 3px 0 color-mix(in srgb, var(--accent-fill) 74%, #000);
     }
 
-    .ledger-link:last-child {
-      border-bottom: none;
+    .case-feature {
+      grid-column: 1 / -1;
+      grid-template: auto / minmax(0, 1fr) minmax(0, 1.15fr);
     }
 
-    .ledger-name {
-      flex-basis: 100%;
-      font-weight: 600;
-      overflow-wrap: anywhere;
-      color: var(--text-primary);
+    .case-copy {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      min-width: 0;
+      padding: 22px;
     }
 
-    .ledger-file {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      overflow-wrap: anywhere;
+    .case-feature .case-copy {
+      align-content: center;
+      padding: clamp(24px, 4vw, 52px);
     }
 
-    .ledger-meta {
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 600;
+    .case-copy h3,
+    .case-copy p {
+      margin: 0;
+    }
+
+    .case-copy h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      line-height: 1.15;
+    }
+
+    .case-feature h3 {
+      max-width: 17ch;
+      font-size: clamp(1.7rem, 3.6vw, 3.25rem);
+      letter-spacing: -0.035em;
+    }
+
+    .case-summary {
       color: var(--text-body);
-      background: var(--bg-elevated);
+    }
+
+    .case-meta {
+      display: grid;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .case-meta code {
+      font-family: var(--font-mono);
+      overflow-wrap: anywhere;
+    }
+
+    .case-link-label {
+      justify-self: start;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .case-preview {
+      display: grid;
+      align-content: center;
+      min-width: 0;
+      min-height: 132px;
+      padding: 14px;
+      background: var(--bg-code);
+      border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .case-preview-chat {
+      min-height: 290px;
+      padding: clamp(20px, 5vw, 60px);
+      border-bottom: 0;
+      border-left: 1px solid var(--border-subtle);
+      border-radius: 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0;
+      background: linear-gradient(140deg, var(--bg-code) 28%, color-mix(in srgb, var(--bg-code), var(--accent-fill) 16%));
+    }
+
+    .case-sample {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+      padding: 12px;
       border: 1px solid var(--border-subtle);
-      padding: 2px 9px;
-      border-radius: 4px;
-      white-space: nowrap;
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      color: var(--text-body);
+      font-size: 0.84rem;
+      overflow-wrap: anywhere;
+    }
+
+    .case-sample strong {
+      color: var(--text-primary);
+    }
+
+    .case-preview-chat .case-sample {
+      max-width: 380px;
+      padding: 20px;
+      gap: 12px;
+      border-left: 3px solid var(--accent-border);
+      font-size: 1rem;
+    }
+
+    .case-chat-reply {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+      color: var(--text-muted);
+    }
+
+    .case-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .case-table th,
+    .case-table td {
+      padding: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 860px) {
+      .case-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .case-feature {
+        grid-template: auto / minmax(0, 1fr);
+      }
+
+      .case-preview-chat {
+        min-height: 0;
+        border-top: 1px solid var(--border-subtle);
+        border-left: 0;
+        border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+      }
     }
 
     /* Sections */
@@ -892,6 +1015,11 @@
         padding: 0 16px;
       }
 
+      .hero::before {
+        inset-inline-start: 18%;
+        opacity: 0.6;
+      }
+
       .site-id {
         font-size: 0.9rem;
       }
@@ -1026,14 +1154,10 @@
         background: color-mix(in srgb, var(--accent-surface), var(--accent-fill) 20%);
       }
 
-      .ledger-link:hover {
-        background: color-mix(in srgb, var(--bg-surface), var(--accent-fill) 24%);
-        box-shadow: inset 3px 0 var(--accent-fill);
-      }
-
-      .ledger-link:hover .ledger-name {
-        text-decoration: underline;
-        text-underline-offset: 3px;
+      .case-card:hover {
+        background: color-mix(in srgb, var(--bg-surface), var(--accent-fill) 8%);
+        border-color: var(--accent-border);
+        box-shadow: inset 3px 0 color-mix(in srgb, var(--accent-fill) 74%, #000);
       }
 
       .field input:hover,
@@ -1078,7 +1202,7 @@
       <a href="#top" class="site-id"><b data-en="Ivan">Иван</b> <span class="site-stack">/ n8n + Python</span></a>
       <nav class="nav-links" aria-label="Основная навигация" data-en-label="Primary">
         <a href="#services" data-en="Services">Услуги</a>
-        <a href="#pipeline" data-en="Demo">Демо</a>
+        <a href="#portfolio" data-en="Portfolio">Работы</a>
         <a href="#code" data-en="Source code">Исходники</a>
         <a href="#handoff" data-en="Setup">Запуск</a>
       </nav>
@@ -1101,41 +1225,93 @@
   <main id="main-content" tabindex="-1">
     <section class="hero" id="top">
       <div class="container hero-grid">
-        <div>
-          <h1 class="hero-rise" style="--delay: 0ms;" data-en="Website inquiries in Telegram and product prices in a spreadsheet">Заявки с сайта в Telegram, цены товаров в таблице</h1>
-          <p class="hero-lead hero-rise" style="--delay: 55ms;" data-en="I connect your website form to your sales chat and CRM so no one has to forward emails by hand. I also export product data to CSV and build Telegram bots for orders.">Подключаю форму на сайте к чату менеджеров и CRM, чтобы заявки не приходилось пересылать вручную. Выгружаю данные о товарах в CSV и делаю Telegram-ботов для заказов.</p>
-          <div class="hero-actions hero-rise" style="--delay: 105ms;">
+        <h1 class="hero-rise" data-en="Website inquiries in Telegram and product prices in a spreadsheet">Заявки с сайта в Telegram, цены товаров в таблице</h1>
+        <div class="hero-rise" style="--delay: 55ms;">
+          <p class="hero-lead" data-en="I connect website forms to sales chats and CRMs, export product catalogs to CSV and build Telegram bots for orders.">Подключаю формы сайта к чату менеджеров и CRM, выгружаю каталоги в CSV и делаю Telegram-ботов для заказов.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#portfolio" data-en="View work samples">Смотреть работы</a>
             <a class="btn-secondary" href="https://github.com/riydzaki" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn-secondary" href="#pipeline" data-en="Try the demo">Попробовать демо</a>
-            <a class="btn-secondary" href="#code" data-en="View source code">Открыть исходники</a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="ledger hero-rise" style="--delay: 85ms;" aria-label="Примеры работ" data-en-label="Work samples">
-          <div class="ledger-head">
-            <span data-en="Work samples">Примеры работ</span>
-          </div>
-          <div class="ledger-list">
-            <a class="ledger-link hero-rise" style="--delay: 140ms;" href="#pipeline">
-              <span class="ledger-name" data-en="Send urgent inquiries to the sales chat">Отправка срочных заявок в чат продаж</span>
-              <span class="ledger-file">triage-inbound-leads-ai.json</span>
-              <span class="ledger-meta" data-en="13 nodes · 2 sample runs">13 нод · 2 прогона</span>
-            </a>
-            <a class="ledger-link hero-rise" style="--delay: 185ms;" href="#code" data-jump-artifact="err">
-              <span class="ledger-name" data-en="Telegram alerts when a workflow fails">Уведомления о сбоях в Telegram</span>
-              <span class="ledger-file">notify-telegram-on-error.json</span>
-            </a>
-            <a class="ledger-link hero-rise" style="--delay: 230ms;" href="#code" data-jump-artifact="playwright">
-              <span class="ledger-name" data-en="Retry failed booking attempts">Повтор бронирования после сбоя</span>
-              <span class="ledger-file">playwright_booking_bot.py</span>
-              <span class="ledger-meta" data-en="2 tests passed">Пройдены 2 теста</span>
-            </a>
-            <a class="ledger-link hero-rise" style="--delay: 275ms;" href="#code" data-jump-artifact="catalog">
-              <span class="ledger-name" data-en="Export products, prices and availability to CSV">Выгрузка товаров, цен и наличия в CSV</span>
-              <span class="ledger-file">catalog_parser.py</span>
-              <span class="ledger-meta" data-en="1 test passed">1 тест пройден</span>
-            </a>
-          </div>
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <h2 class="hero-rise" id="portfolio-heading" style="--delay: 100ms;" data-en="Work samples">Примеры работ</h2>
+        <div class="case-grid">
+          <a class="case-card case-feature hero-rise" style="--delay: 145ms;" href="#pipeline" aria-labelledby="case-leads-title case-leads-link">
+            <div class="case-copy">
+              <h3 id="case-leads-title" data-en="Urgent inquiries in the sales chat">Срочные заявки в чате продаж</h3>
+              <p class="case-summary" data-en="The workflow checks the form and sends the customer’s details and a draft reply to Telegram for urgent inquiries.">Сценарий проверяет поля формы и отправляет в Telegram контакт клиента и черновик ответа по срочной заявке.</p>
+              <div class="case-meta">
+                <code>triage-inbound-leads-ai.json</code>
+                <span data-en="13 nodes, 2 sample runs">13 нод, 2 прогона</span>
+              </div>
+              <span class="case-link-label" id="case-leads-link"><span data-en="Try the demo">Попробовать демо</span> <span aria-hidden="true">↗</span></span>
+            </div>
+            <div class="case-preview case-preview-chat" aria-hidden="true">
+              <div class="case-sample">
+                <strong data-en="Telegram · sample inquiry">Telegram · пример заявки</strong>
+                <span data-en="I need website inquiries to go to the CRM.">Нужно отправлять заявки с сайта в CRM.</span>
+                <span>demo-lead@example.com</span>
+                <span class="case-chat-reply" data-en="Draft reply: Which CRM do you use?">Черновик ответа: какой CRM вы пользуетесь?</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="case-card reveal" href="#code" data-jump-artifact="catalog" aria-labelledby="case-catalog-title">
+            <div class="case-preview" aria-hidden="true">
+              <div class="case-sample">
+                <strong data-en="CSV export sample">Пример выгрузки CSV</strong>
+                <table class="case-table">
+                  <thead><tr><th data-en="SKU">Артикул</th><th data-en="Price">Цена</th><th data-en="Availability">Наличие</th></tr></thead>
+                  <tbody>
+                    <tr><td>A-104</td><td>790 ₽</td><td data-en="In stock">В наличии</td></tr>
+                    <tr><td>A-105</td><td>950 ₽</td><td data-en="Out of stock">Нет в наличии</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="case-copy">
+              <h3 id="case-catalog-title" data-en="Product prices and availability in CSV">Цены и наличие товаров в CSV</h3>
+              <p class="case-summary" data-en="Reads product data from a saved catalog page. The CSV opens in Excel.">Собирает товары с сохранённой страницы каталога. Таблицу можно открыть в Excel.</p>
+              <div class="case-meta"><code>catalog_parser.py</code><span data-en="1 test passed">1 тест пройден</span></div>
+              <span class="case-link-label"><span data-en="View code">Смотреть код</span> <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="case-card reveal" href="#code" data-jump-artifact="playwright" aria-labelledby="case-booking-title">
+            <div class="case-preview" aria-hidden="true">
+              <div class="case-sample">
+                <strong data-en="Booking test">Тест бронирования</strong>
+                <span data-en="Attempt 1 · timeout">Попытка 1 · тайм-аут</span>
+                <span data-en="Attempt 2 · slot booked">Попытка 2 · окно забронировано</span>
+              </div>
+            </div>
+            <div class="case-copy">
+              <h3 id="case-booking-title" data-en="Retry a failed booking">Повтор бронирования после сбоя</h3>
+              <p class="case-summary" data-en="Uses a separate browser session per account and retries after a timeout.">Готовит отдельную сессию для каждого аккаунта и повторяет попытку после тайм-аута.</p>
+              <div class="case-meta"><code>playwright_booking_bot.py</code><span data-en="2 tests passed">Пройдены 2 теста</span></div>
+              <span class="case-link-label"><span data-en="View code">Смотреть код</span> <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="case-card reveal" href="#code" data-jump-artifact="err" aria-labelledby="case-errors-title">
+            <div class="case-preview" aria-hidden="true">
+              <div class="case-sample">
+                <strong data-en="Telegram · sample alert">Telegram · пример уведомления</strong>
+                <span data-en="Step: save the inquiry">Шаг: сохранить заявку</span>
+                <span data-en="Error: request timed out">Ошибка: сервер не ответил вовремя</span>
+              </div>
+            </div>
+            <div class="case-copy">
+              <h3 id="case-errors-title" data-en="Workflow failures in Telegram">Уведомления о сбоях в Telegram</h3>
+              <p class="case-summary" data-en="Sends the failed step, error text and a link to the run.">Присылает имя шага, текст ошибки и ссылку на запуск.</p>
+              <div class="case-meta"><code>notify-telegram-on-error.json</code></div>
+              <span class="case-link-label"><span data-en="View workflow">Смотреть сценарий</span> <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
