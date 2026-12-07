@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Иван | Разработка сайтов и вёрстка</title>
+  <meta name="description" content="Сайты для малого бизнеса, вёрстка по макетам из Figma, перенос с конструкторов на чистый код и отправка заявок в Telegram." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23171614%22%2F%3E%3Cpath%20fill%3D%22%23fbf9f5%22%20d%3D%22M8%207h8a6%206%200%200%201%202%2011.7L23%2025h-5l-4.5-6H12v6H8V7zm4%204v4h4a2%202%200%200%200%200-4h-4z%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2224%22%20r%3D%222.4%22%20fill%3D%22%23d6d0c4%22%2F%3E%3C%2Fsvg%3E" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-canvas: #EFECE6;
+      --bg-band: #E7E3DB;
+      --bg-surface: #FBF9F5;
+      --bg-elevated: #ECE8E0;
+      --bg-well: #F4F1EB;
+      --border-subtle: #DDD7CC;
+      --border-panel: #B8B1A4;
+      --border-control: #8C8579;
+      --text-primary: #171614;
+      --text-body: #3B3832;
+      --text-muted: #635F56;
+      --accent-fill: #171614;
+      --accent-hover: #2E2C28;
+      --accent-ink: #FBF9F5;
+      --accent-border: #171614;
+      --accent-surface: #E4DFD5;
+      --accent-error: #9E2A2B;
+      --chrome-bar: #E4E0D7;
+      --chrome-tab-bg: #DAD5CA;
+      --chrome-tab-active: #FBF9F5;
+      --chrome-input: #EFECE6;
+      --chrome-text: #1A1916;
+      --chrome-muted: #5E5A52;
+      --chrome-border: #C8C2B6;
+      --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "Segoe UI Mono", Consolas, ui-monospace, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #121110;
+      --bg-band: #181715;
+      --bg-surface: #1F1E1B;
+      --bg-elevated: #292723;
+      --bg-well: #151412;
+      --border-subtle: #302E29;
+      --border-panel: #6E6A61;
+      --border-control: #878277;
+      --text-primary: #EFECE6;
+      --text-body: #D6D1C7;
+      --text-muted: #A8A296;
+      --accent-fill: #EFECE6;
+      --accent-hover: #DFDAD0;
+      --accent-ink: #141311;
+      --accent-border: #EFECE6;
+      --accent-surface: #2F2D28;
+      --accent-error: #F2A0A1;
+      --chrome-bar: #1C1B18;
+      --chrome-tab-bg: #151412;
+      --chrome-tab-active: #262420;
+      --chrome-input: #131210;
+      --chrome-text: #EAE6DE;
+      --chrome-muted: #A8A296;
+      --chrome-border: #3D3A34;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+      background: var(--bg-canvas);
+      color: var(--text-body);
+      font-family: var(--font-sans);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-size: 16.5px;
+      line-height: 1.6;
+      background: var(--bg-canvas);
+      color: var(--text-body);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-sans);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-border);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky utility header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      background: color-mix(in srgb, var(--bg-canvas) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .site-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .site-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent-fill);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .nav-links a {
+      white-space: nowrap;
+      transition: color 150ms var(--ease-enter);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14.8px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-enter), border-color 160ms var(--ease-enter), color 160ms var(--ease-enter), transform 120ms var(--ease-snap);
+    }
+
+    .topbar-actions .btn-primary,
+    .topbar-actions .theme-btn {
+      height: 38px;
+      padding: 0 15px;
+      font-size: 14.2px;
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .theme-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-fill);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent-border);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-control);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-primary);
+    }
+
+    .theme-btn {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-control);
+    }
+
+    .theme-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--text-primary);
+    }
+
+    .theme-btn svg {
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 56px;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      max-width: 22ch;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 17.5px;
+      line-height: 1.6;
+      color: var(--text-body);
+      max-width: 52ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-cta-row .btn-primary,
+    .hero-cta-row .btn-secondary {
+      height: 46px;
+      padding: 0 22px;
+      font-size: 15px;
+    }
+
+    /* Hero Deliverables Ledger */
+    .ledger {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-panel);
+      border-top: 3px solid var(--accent-fill);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .ledger-head {
+      padding: 14px 18px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ledger-status {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 150ms var(--ease-enter);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-row:hover {
+      background: var(--bg-elevated);
+    }
+
+    .ledger-name {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ledger-note {
+      display: block;
+      font-size: 13.8px;
+      color: var(--text-muted);
+    }
+
+    .ledger-meta {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    /* Alternating Sections */
+    .band {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .band-alt {
+      background: var(--bg-band);
+    }
+
+    .band-canvas {
+      background: var(--bg-canvas);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      margin: 0;
+      max-width: 54ch;
+      font-size: 15.5px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       REALISTIC BROWSER SHOWCASE (DOUBLE-BEZEL CHROME SHELL)
+       ============================================================ */
+    .browser-bezel {
+      padding: 6px;
+      border-radius: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-panel);
+      box-shadow: 0 18px 44px rgba(23, 22, 20, 0.08);
+    }
+
+    :root[data-theme="dark"] .browser-bezel {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    .browser-window {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--chrome-border);
+      background: var(--chrome-bar);
+    }
+
+    /* Row 1: Tab strip + Window controls */
+    .browser-tabstrip {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 8px 12px 0;
+      background: var(--chrome-tab-bg);
+      gap: 12px;
+      user-select: none;
+    }
+
+    .browser-tabs-scroll {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .browser-tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .b-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      background: transparent;
+      color: var(--chrome-muted);
+      font-size: 13.8px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-enter), color 140ms var(--ease-enter);
+    }
+
+    .b-tab:hover {
+      background: color-mix(in srgb, var(--chrome-tab-active) 50%, transparent);
+      color: var(--chrome-text);
+    }
+
+    .b-tab.is-active {
+      background: var(--chrome-tab-active);
+      color: var(--chrome-text);
+      border-color: var(--chrome-border);
+      font-weight: 600;
+    }
+
+    .b-tab.is-active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent-fill);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .tab-fav {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #F7F8FA;
+      flex-shrink: 0;
+    }
+
+    .win-controls {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .win-cap {
+      width: 28px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      color: var(--chrome-muted);
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .b-tab-plus {
+      width: 28px;
+      height: 28px;
+      margin: 0 0 4px 2px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--chrome-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms var(--ease-enter), color 140ms var(--ease-enter);
+    }
+
+    .b-tab-plus:hover {
+      background: color-mix(in srgb, var(--chrome-muted) 18%, transparent);
+      color: var(--chrome-text);
+    }
+
+    /* Row 2: Navigation toolbar & Omnibox */
+    .browser-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--chrome-tab-active);
+      border-bottom: 1px solid var(--chrome-border);
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .chrome-icon-btn {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--chrome-text);
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-enter), opacity 140ms var(--ease-enter);
+    }
+
+    .chrome-icon-btn:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--chrome-muted) 18%, transparent);
+    }
+
+    .chrome-icon-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .omnibox {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      border-radius: 17px;
+      background: var(--chrome-input);
+      border: 1px solid var(--chrome-border);
+      color: var(--chrome-text);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+    }
+
+    .omnibox-url {
+      display: flex;
+      align-items: baseline;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .omnibox-proto {
+      color: var(--chrome-muted);
+    }
+
+    .omnibox-host {
+      color: var(--chrome-text);
+      font-weight: 500;
+    }
+
+    .omnibox-path {
+      color: var(--chrome-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .viewport-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 7px;
+      background: var(--chrome-input);
+      border: 1px solid var(--chrome-border);
+      flex-shrink: 0;
+    }
+
+    .vp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--chrome-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-enter), color 140ms var(--ease-enter);
+    }
+
+    .vp-btn.is-active {
+      background: var(--accent-fill);
+      color: var(--accent-ink);
+    }
+
+    /* Row 3: Bookmarks / Section Quick-Jump Bar */
+    .browser-bookmarks {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 14px;
+      background: var(--chrome-bar);
+      border-bottom: 1px solid var(--chrome-border);
+      font-size: 13.5px;
+      overflow-x: auto;
+    }
+
+    .bm-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bm-btn {
+      padding: 3px 10px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--chrome-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-enter), color 140ms var(--ease-enter);
+    }
+
+    .bm-btn:hover {
+      background: color-mix(in srgb, var(--chrome-muted) 16%, transparent);
+      color: var(--chrome-text);
+    }
+
+    .bm-hint {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--chrome-muted);
+      white-space: nowrap;
+    }
+
+    /* Progress bar on reload/tab switch */
+    .browser-progress {
+      height: 2px;
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .browser-progress-bar {
+      position: absolute;
+      inset: 0;
+      background: var(--accent-fill);
+      transform-origin: left;
+      transform: scaleX(0);
+      opacity: 0;
+    }
+
+    .browser-progress-bar.is-loading {
+      animation: loadBar 320ms var(--ease-enter) forwards;
+    }
+
+    @keyframes loadBar {
+      0% { transform: scaleX(0); opacity: 1; }
+      75% { transform: scaleX(0.92); opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0; }
+    }
+
+    /* Viewport Canvas & Scrollable Live Website Container */
+    .viewport-stage {
+      background: #0D0F14;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 18px 18px;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      transition: padding 220ms var(--ease-enter);
+    }
+
+    .viewport-stage.is-mobile-mode {
+      padding: 20px 12px;
+    }
+
+    .viewport-frame {
+      width: 100%;
+      height: 640px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #FFFFFF;
+      color: #151820;
+      transition: width 240ms var(--ease-enter), border-radius 240ms var(--ease-enter);
+      scrollbar-width: thin;
+    }
+
+    .viewport-stage.is-mobile-mode .viewport-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 660px;
+      border-radius: 18px;
+      border: 6px solid #262B38;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .viewport-frame.swap-anim {
+      animation: swapIn 190ms var(--ease-enter);
+    }
+
+    @keyframes swapIn {
+      from { opacity: 0.55; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Below-browser compact fact bar */
+    .browser-caption {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 14.5px;
+    }
+
+    .caption-summary {
+      color: var(--text-body);
+    }
+
+    .caption-summary strong {
+      color: var(--text-primary);
+    }
+
+    .caption-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-pill {
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-body);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+    }
+
+    /* ============================================================
+       INNER DEMO WEBSITES (REALISTIC STANDALONE SITES INSIDE VIEWPORT)
+       ============================================================ */
+    .ds-site {
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100%;
+    }
+
+    .ds-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .is-mobile-mode .ds-wrap {
+      padding: 0 16px;
+    }
+
+    .ds-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 28px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    }
+
+    .is-mobile-mode .ds-nav {
+      padding: 12px 16px;
+    }
+
+    .ds-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .ds-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .ds-nav-link {
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      color: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      opacity: 0.88;
+      transition: opacity 140ms ease;
+    }
+
+    .ds-nav-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .is-mobile-mode .ds-nav-links {
+      display: none;
+    }
+
+    .ds-nav-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      font-size: 13.8px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ds-section {
+      padding: 28px 0;
+    }
+
+    .is-mobile-mode .ds-section {
+      padding: 22px 0;
+    }
+
+    .is-mobile-mode #st-contact-form {
+      grid-template-columns: 1fr !important;
+    }
+
+    .ds-hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .is-mobile-mode .ds-hero-grid,
+    .is-mobile-mode .ds-two-col {
+      grid-template-columns: 1fr;
+    }
+
+    .ds-h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .is-mobile-mode .ds-h1 {
+      font-size: 24px;
+    }
+
+    .ds-h2 {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .ds-p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      max-width: 54ch;
+    }
+
+    .ds-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .ds-card {
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    .ds-table th,
+    .ds-table td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    }
+
+    .ds-table th {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .ds-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 14.5px;
+      margin-top: 4px;
+    }
+
+    .ds-label {
+      display: block;
+      font-size: 13.8px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .ds-tg-preview {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    .ds-tg-preview.is-visible {
+      display: block;
+    }
+
+    /* Demo 1: AutoPro (Dark Asphalt + Amber Steel) */
+    .ds-auto {
+      background: #12151C;
+      color: #E5E8F0;
+    }
+    .ds-auto .ds-nav { background: #181C26; }
+    .ds-auto .ds-nav-btn, .ds-auto .ds-btn-main { background: #D97706; color: #111318; font-weight: 700; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; font-size: 14px; }
+    .ds-auto .ds-card { background: #1B202C; border: 1px solid #30384B; }
+    .ds-auto .ds-muted { color: #9BA5BA; }
+    .ds-auto .ds-tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .ds-auto .ds-tab { padding: 7px 14px; border-radius: 6px; border: 1px solid #353F54; background: #1B202C; color: #CBD2E1; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .ds-auto .ds-tab.is-active { background: #D97706; color: #111318; border-color: #D97706; }
+    .ds-auto .ds-input { background: #0E1117; border: 1px solid #39445A; color: #E8ECF4; }
+    .ds-auto .ds-tg-preview { background: #0E1621; border: 1px solid #2B5278; color: #D9ECFF; }
+
+    /* Demo 2: Remont 16 (Crisp Architectural White + Deep Pine) */
+    .ds-remont {
+      background: #F7F9F8;
+      color: #16201C;
+    }
+    .ds-remont .ds-nav { background: #FFFFFF; }
+    .ds-remont .ds-nav-btn, .ds-remont .ds-btn-main { background: #1C5440; color: #F4FAF7; font-weight: 600; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; font-size: 14px; }
+    .ds-remont .ds-card { background: #FFFFFF; border: 1px solid #CFD9D4; }
+    .ds-remont .ds-muted { color: #4E5E57; }
+    .ds-remont .ds-input { background: #F7F9F8; border: 1px solid #9EB0A8; color: #16201C; }
+    .ds-remont .ds-tg-preview { background: #E9F5EF; border: 1px solid #1C5440; color: #123629; }
+    .blueprint-box {
+      padding: 18px;
+      border-radius: 8px;
+      background: #14372B;
+      color: #E7F2ED;
+      background-image: linear-gradient(rgba(231, 242, 237, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(231, 242, 237, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid #265947;
+    }
+
+    /* Demo 3: Termomat B2B (Steel Navy + High-Density Catalog) */
+    .ds-b2b {
+      background: #F4F6FA;
+      color: #131B2B;
+    }
+    .ds-b2b .ds-nav { background: #15294A; color: #EFF3FA; }
+    .ds-b2b .ds-nav-btn, .ds-b2b .ds-btn-main { background: #1D4ED8; color: #F8FAFC; font-weight: 600; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; font-size: 14px; }
+    .ds-b2b .ds-card { background: #FFFFFF; border: 1px solid #C8D2E2; }
+    .ds-b2b .ds-muted { color: #4A566E; }
+    .ds-b2b .ds-input { background: #FFFFFF; border: 1px solid #96A5BF; color: #131B2B; }
+    .ds-b2b .ds-pill { padding: 6px 12px; border-radius: 5px; border: 1px solid #B5C2D6; background: #FFFFFF; color: #1E2C44; font-size: 13.8px; font-weight: 600; cursor: pointer; }
+    .ds-b2b .ds-pill.is-active { background: #15294A; color: #EFF3FA; border-color: #15294A; }
+    .ds-b2b .ds-tg-preview { background: #EAF1FF; border: 1px solid #1D4ED8; color: #122959; }
+
+    /* Demo 4: Brick to Brick (Monochrome Architectural Studio) */
+    .ds-studio {
+      background: #EFEFEF;
+      color: #141414;
+    }
+    .ds-studio .ds-nav { background: #EFEFEF; border-bottom: 1px solid #C8C8C8; }
+    .ds-studio .ds-nav-btn, .ds-studio .ds-btn-main { background: #141414; color: #F5F5F5; font-weight: 600; border: none; border-radius: 2px; padding: 10px 16px; cursor: pointer; font-size: 14px; }
+    .ds-studio .ds-card { background: #FFFFFF; border: 1px solid #CFCFCF; border-radius: 2px; }
+    .ds-studio .ds-muted { color: #525252; }
+    .ds-studio .ds-input { background: #FFFFFF; border: 1px solid #8A8A8A; color: #141414; border-radius: 2px; }
+    .ds-studio .ds-tg-preview { background: #141414; color: #F0F0F0; border-radius: 2px; }
+
+    /* ============================================================
+       SECTION 2: FORMATS & TERMS (ASYMMETRIC 1.35fr / 0.85fr)
+       ============================================================ */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .format-list {
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .format-row {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 20px;
+      align-items: start;
+    }
+
+    .format-row:last-child {
+      border-bottom: none;
+    }
+
+    .format-title {
+      margin: 0 0 6px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .format-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-body);
+      max-width: 56ch;
+    }
+
+    .format-price-col {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .format-price {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .format-term {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 13.8px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .included-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-panel);
+      border-top: 3px solid var(--accent-fill);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+    }
+
+    .included-panel h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--text-primary);
+    }
+
+    .included-list {
+      margin: 0 0 20px;
+      padding-left: 20px;
+      color: var(--text-body);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .included-list li {
+      margin-bottom: 8px;
+    }
+
+    .payment-note {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .payment-note strong {
+      color: var(--text-primary);
+    }
+
+    /* ============================================================
+       SECTION 3: PROCESS & DIRECT BRIEF (2 COLUMNS)
+       ============================================================ */
+    .handoff-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .process-panel,
+    .contact-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-panel);
+      border-radius: var(--radius-sm);
+      padding: 26px;
+    }
+
+    .process-panel h3,
+    .contact-panel h3 {
+      margin: 0 0 16px;
+      font-size: 19px;
+      color: var(--text-primary);
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .step-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    .step-body strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .step-body p {
+      margin: 0;
+      font-size: 14.8px;
+      color: var(--text-body);
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-control);
+      background: var(--bg-elevated);
+      color: var(--text-body);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-enter), border-color 140ms var(--ease-enter), color 140ms var(--ease-enter);
+    }
+
+    .preset-btn.is-active {
+      background: var(--accent-surface);
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+
+    .brief-label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .brief-textarea {
+      width: 100%;
+      min-height: 132px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-control);
+      background: var(--bg-well);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.55;
+      resize: vertical;
+      margin-bottom: 14px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .copy-feedback {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0;
+      background: var(--bg-canvas);
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Non-blocking reveal */
+    .reveal {
+      opacity: 0.94;
+      transform: translateY(8px);
+      transition: opacity 280ms var(--ease-enter), transform 280ms var(--ease-enter);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .viewport-frame, .browser-progress-bar {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .formats-grid,
+      .handoff-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .ds-hero-grid,
+      .ds-two-col {
+        grid-template-columns: 1fr;
+      }
+      .ds-nav-links {
+        display: none;
+      }
+      #st-contact-form {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .preset-row {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 0 16px;
+      }
+      .topbar-inner {
+        gap: 10px;
+      }
+      .theme-btn {
+        display: none;
+      }
+      .viewport-switch {
+        display: none;
+      }
+      .format-row {
+        grid-template-columns: 1fr;
+      }
+      .format-price-col {
+        text-align: left;
+      }
+      .viewport-frame {
+        height: 560px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="site-id">
+        <span class="site-mark" aria-hidden="true"></span>
+        <span>Иван / Сайты и вёрстка</span>
+      </a>
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="#showcase">Сайты в браузере</a>
+        <a href="#formats">Форматы и цены</a>
+        <a href="#handoff">Запуск и связь</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Переключить тему">
+          <svg id="theme-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.6 5.6 0 1 0 7.4 7.4z"/></svg>
+          <span id="theme-label">Тёмная</span>
+        </button>
+        <a href="#contact" class="btn-primary">Обсудить задачу</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Сайты для малого бизнеса и вёрстка по макетам</h1>
+          <p class="hero-lead">
+            Собираю одностраничники, переношу сайты с конструкторов на чистый код и подключаю отправку заявок сразу в Telegram.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn-primary">Обсудить задачу</a>
+            <a href="#showcase" class="btn-secondary">Открыть примеры в браузере</a>
+          </div>
+        </div>
+
+        <aside class="ledger" aria-label="Основные форматы работы">
+          <div class="ledger-head">
+            <span>С чем работаю сейчас</span>
+            <span class="ledger-status">Запуск за 1–5 дней</span>
+          </div>
+          <a href="#showcase" class="ledger-row" data-jump-tab="auto">
+            <div>
+              <span class="ledger-name">Лендинг для услуг (СТО, ремонт, клиника)</span>
+              <span class="ledger-note">Прайс, форма записи в Telegram, адаптив</span>
+            </div>
+            <span class="ledger-meta">от 15 000 ₽</span>
+          </a>
+          <a href="#formats" class="ledger-row">
+            <div>
+              <span class="ledger-name">Вёрстка готового макета из Figma</span>
+              <span class="ledger-note">Чистый HTML/CSS/JS и публикация на домен</span>
+            </div>
+            <span class="ledger-meta">от 7 000 ₽</span>
+          </a>
+          <a href="#formats" class="ledger-row">
+            <div>
+              <span class="ledger-name">Перенос с Wix / Tilda на свой хостинг</span>
+              <span class="ledger-note">Сохраняю дизайн, убираю подписку конструктора</span>
+            </div>
+            <span class="ledger-meta">от 8 000 ₽</span>
+          </a>
+          <a href="#showcase" class="ledger-row" data-jump-tab="b2b">
+            <div>
+              <span class="ledger-name">Каталог с фильтрами и выгрузкой заявок</span>
+              <span class="ledger-note">Поиск по позициям, сбор КП, связка с n8n</span>
+            </div>
+            <span class="ledger-meta">от 20 000 ₽</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="showcase" class="band band-alt">
+      <div class="container reveal">
+        <div class="section-head">
+          <h2>Живые макеты сайтов в браузере</h2>
+          <p class="section-sub">Переключайте вкладки сверху, прокручивайте страницу внутри окна, проверяйте мобильный вид и тестируйте формы или фильтры.</p>
+        </div>
+
+        <div class="browser-bezel">
+          <div class="browser-window" role="region" aria-label="Интерактивный предпросмотр сайтов в браузере">
+            <!-- Row 1: Browser Tab Strip -->
+            <div class="browser-tabstrip">
+              <div class="browser-tabs-scroll" role="tablist" aria-label="Открытые сайты">
+                <button type="button" class="b-tab is-active" role="tab" aria-selected="true" data-tab="auto">
+                  <span class="tab-fav" style="background:#D97706;">A</span>
+                  <span>АвтоПро | СТО Казань</span>
+                </button>
+                <button type="button" class="b-tab" role="tab" aria-selected="false" data-tab="remont">
+                  <span class="tab-fav" style="background:#1C5440;">R</span>
+                  <span>Ремонт 16 | Смета и отделка</span>
+                </button>
+                <button type="button" class="b-tab" role="tab" aria-selected="false" data-tab="b2b">
+                  <span class="tab-fav" style="background:#1D4ED8;">T</span>
+                  <span>Термомат | B2B каталог</span>
+                </button>
+                <button type="button" class="b-tab" role="tab" aria-selected="false" data-tab="studio">
+                  <span class="tab-fav" style="background:#262626;">B</span>
+                  <span>Brick to Brick | Интерьеры</span>
+                </button>
+                <button type="button" class="b-tab-plus" id="btn-next-tab" title="Следующий сайт" aria-label="Открыть следующий сайт">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>
+                </button>
+              </div>
+              <div class="win-controls" aria-hidden="true">
+                <span class="win-cap"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h8"/></svg></span>
+                <span class="win-cap"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="0.8"/></svg></span>
+                <span class="win-cap"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></span>
+              </div>
+            </div>
+
+            <!-- Row 2: Browser Navigation Toolbar -->
+            <div class="browser-toolbar">
+              <div class="nav-btns">
+                <button type="button" class="chrome-icon-btn" id="btn-back" title="Назад" aria-label="Назад" disabled>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+                </button>
+                <button type="button" class="chrome-icon-btn" id="btn-forward" title="Вперёд" aria-label="Вперёд" disabled>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+                </button>
+                <button type="button" class="chrome-icon-btn" id="btn-reload" title="Обновить страницу" aria-label="Обновить страницу">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.3-3.4"/><path d="M13 3v2.5h-2.5"/></svg>
+                </button>
+              </div>
+
+              <div class="omnibox" aria-label="Адресная строка">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.75;"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+                <span class="omnibox-url"><span class="omnibox-proto">https://</span><span class="omnibox-host" id="omni-host">autopro16.ru</span><span class="omnibox-path" id="omni-path">/service</span></span>
+              </div>
+
+              <div class="viewport-switch" role="group" aria-label="Режим экрана">
+                <button type="button" class="vp-btn is-active" id="vp-desktop">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="9" rx="1.2"/><path d="M5.5 14h5M8 11.5V14"/></svg>
+                  <span>ПК</span>
+                </button>
+                <button type="button" class="vp-btn" id="vp-mobile">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="1.5" width="8" height="13" rx="1.5"/><path d="M7 12.2h2"/></svg>
+                  <span>Телефон</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Row 3: Bookmarks / Inner Page Jump Links -->
+            <div class="browser-bookmarks">
+              <div class="bm-links" id="bm-links"></div>
+              <span class="bm-hint">Прокрутите окно вниз, внутри полный сайт</span>
+            </div>
+
+            <div class="browser-progress">
+              <div class="browser-progress-bar" id="browser-progress-bar"></div>
+            </div>
+
+            <!-- Scrollable Live Website Area -->
+            <div class="viewport-stage" id="viewport-stage">
+              <div class="viewport-frame" id="viewport-frame" tabindex="0" aria-label="Окно просматриваемого сайта"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="browser-caption" id="browser-caption">
+          <div class="caption-summary" id="caption-text"></div>
+          <div class="caption-specs" id="caption-specs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formats" class="band band-canvas">
+      <div class="container reveal">
+        <div class="section-head">
+          <h2>Форматы работы и ориентиры по бюджету</h2>
+          <p class="section-sub">Точную сумму и срок фиксирую до старта, когда посмотрю ваш прайс, макет или текущий сайт.</p>
+        </div>
+
+        <div class="formats-grid">
+          <div class="format-list">
+            <div class="format-row">
+              <div>
+                <h3 class="format-title">Вёрстка по готовому дизайну или правки сайта</h3>
+                <p class="format-desc">Перевожу макет из Figma в аккуратный адаптивный HTML/CSS/JS, заменяю старый сайт на домене или добавляю недостающие разделы и фильтры.</p>
+              </div>
+              <div class="format-price-col">
+                <span class="format-price">от 7 000 ₽</span>
+                <span class="format-term">1–2 дня</span>
+              </div>
+            </div>
+
+            <div class="format-row">
+              <div>
+                <h3 class="format-title">Перенос с конструктора (Wix, Tilda, Flexbe)</h3>
+                <p class="format-desc">Повторяю структуру и оформление вашего сайта в статическом коде, чтобы он быстро открывался на телефоне и не требовал ежемесячной оплаты конструктора.</p>
+              </div>
+              <div class="format-price-col">
+                <span class="format-price">от 8 000 ₽</span>
+                <span class="format-term">2 дня</span>
+              </div>
+            </div>
+
+            <div class="format-row">
+              <div>
+                <h3 class="format-title">Лендинг для услуг с нуля (под 2ГИС и рекламу)</h3>
+                <p class="format-desc">Собираю структуру, прайс-лист, блок адресов и форму записи с уведомлением в Telegram. Подходит компаниям, у которых пока есть только карточка на картах и телефон.</p>
+              </div>
+              <div class="format-price-col">
+                <span class="format-price">от 15 000 ₽</span>
+                <span class="format-term">3–5 дней</span>
+              </div>
+            </div>
+
+            <div class="format-row">
+              <div>
+                <h3 class="format-title">Сайт с калькулятором, каталогом и автоматизацией</h3>
+                <p class="format-desc">Интерактивный расчёт стоимости или таблица товаров с фильтрами плюс автоматическая передача лидов в Telegram-бота, Google Таблицы или CRM через n8n.</p>
+              </div>
+              <div class="format-price-col">
+                <span class="format-price">от 22 000 ₽</span>
+                <span class="format-term">5–7 дней</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="included-panel">
+            <h3>Что входит в каждый проект</h3>
+            <ul class="included-list">
+              <li>Адаптивная вёрстка под телефоны (от 360px) и широкие экраны.</li>
+              <li>Отправка заявок с форм прямо в Telegram или на почту, без платных подписок.</li>
+              <li>Размещение на вашем домене, настройка HTTPS и базовых мета-тегов.</li>
+              <li>Все исходники передаю архивом или через GitHub, доступы остаются у вас.</li>
+            </ul>
+            <p class="payment-note">
+              <strong>Оплата:</strong> поэтапно (50% после показа рабочего черновика, 50% после запуска на домене). Принимаю перевод на карту РФ или USDT.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="handoff" class="band band-alt">
+      <div class="container reveal">
+        <div class="section-head">
+          <h2>Как идёт запуск и как написать</h2>
+        </div>
+
+        <div class="handoff-grid">
+          <div class="process-panel">
+            <h3>Порядок работы</h3>
+            <div class="step-row">
+              <div class="step-num">01</div>
+              <div class="step-body">
+                <strong>Смотрим задачу</strong>
+                <p>Вы скидываете ссылку на карточку в 2ГИС, макет в Figma или просто пишете, какие услуги продаёте. В тот же день называю точную цену и срок.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">02</div>
+              <div class="step-body">
+                <strong>Черновик через сутки</strong>
+                <p>Делаю первый рабочий вариант и даю тестовую ссылку, чтобы вы открыли сайт на своём телефоне и проверили тексты, прайс и кнопки.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">03</div>
+              <div class="step-body">
+                <strong>Подключаю формы и правки</strong>
+                <p>Доводим детали, привязываем отправку заявок в ваш Telegram или WhatsApp, проверяем скорость загрузки.</p>
+              </div>
+            </div>
+            <div class="step-row">
+              <div class="step-num">04</div>
+              <div class="step-body">
+                <strong>Перенос на домен</strong>
+                <p>Заливаю сайт на ваш хостинг или бесплатный GitHub Pages с вашим доменом и передаю все файлы.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-panel" id="contact">
+            <h3>Быстрый старт: соберите сообщение</h3>
+            <div class="preset-row" role="group" aria-label="Тип задачи">
+              <button type="button" class="preset-btn is-active" data-preset="landing">Лендинг для бизнеса</button>
+              <button type="button" class="preset-btn" data-preset="figma">Вёрстка из Figma</button>
+              <button type="button" class="preset-btn" data-preset="migrate">Перенос с Wix/Tilda</button>
+              <button type="button" class="preset-btn" data-preset="catalog">Каталог / калькулятор</button>
+            </div>
+            <label for="brief-text" class="brief-label">Текст сообщения (можно отредактировать и сразу отправить):</label>
+            <textarea id="brief-text" class="brief-textarea"></textarea>
+            <div class="contact-actions">
+              <a id="mailto-btn" href="mailto:riydzaki@gmail.com" class="btn-primary">Обсудить задачу</a>
+              <button type="button" id="copy-brief-btn" class="btn-secondary">Скопировать текст</button>
+              <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Иван (Rydzaki) · <a href="https://t.me/riydzakidev" target="_blank" rel="noopener noreferrer" style="color:var(--text-primary);font-weight:600;">Telegram @riydzakidev</a> · <a href="mailto:riydzaki@gmail.com" style="color:var(--text-primary);font-weight:600;">riydzaki@gmail.com</a></div>
+      <div class="footer-links">
+        <a href="https://riydzaki.github.io/n8n-py/" target="_blank" rel="noopener noreferrer">Портфолио n8n и Python</a>
+        <a href="https://github.com/riydzaki" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Theme toggle
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+    const themeIcon = document.getElementById("theme-icon");
+    const ICON_SUN = '<circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/>';
+    const ICON_MOON = '<path d="M13.2 10.2A5.5 5.5 0 0 1 5.8 2.8a5.6 5.6 0 1 0 7.4 7.4z"/>';
+
+    function setTheme(mode) {
+      if (mode === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeLabel.textContent = "Светлая";
+        themeIcon.innerHTML = ICON_SUN;
+      } else {
+        root.removeAttribute("data-theme");
+        themeLabel.textContent = "Тёмная";
+        themeIcon.innerHTML = ICON_MOON;
+      }
+      try { localStorage.setItem("web_portfolio_theme_v2", mode); } catch (e) {}
+    }
+    try {
+      const saved = localStorage.getItem("web_portfolio_theme_v2");
+      if (saved === "dark") setTheme("dark");
+    } catch (e) {}
+    themeBtn.addEventListener("click", () => {
+      setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    // 2. Realistic Browser Data & Live Interactive Sites
+    const SITES = {
+      auto: {
+        host: "autopro16.ru",
+        path: "/service",
+        caption: "<strong>Лендинг автосервиса:</strong> вкладки прайса, проверка свободного окна и рабочая форма записи с превью уведомления в Telegram.",
+        specs: ["HTML / CSS / JS", "Срок: 3 дня", "от 15 000 ₽"],
+        bookmarks: [
+          { label: "Первый экран", target: "auto-hero" },
+          { label: "Прайс по работам", target: "auto-price" },
+          { label: "Запись в Telegram", target: "auto-book" }
+        ],
+        render() {
+          return `
+            <div class="ds-site ds-auto">
+              <div class="ds-nav">
+                <div class="ds-brand">АВТОПРО · СТО</div>
+                <div class="ds-nav-links">
+                  <button type="button" class="ds-nav-link" data-inner-jump="auto-price">Цены</button>
+                  <button type="button" class="ds-nav-link" data-inner-jump="auto-book">Запись</button>
+                  <span class="mono">+7 (929) 728-76-25</span>
+                </div>
+                <button type="button" class="ds-nav-btn" data-inner-jump="auto-book">Записаться</button>
+              </div>
+
+              <div class="ds-wrap">
+                <div class="ds-section" id="auto-hero">
+                  <div class="ds-hero-grid">
+                    <div>
+                      <h3 class="ds-h1">Ремонт и ТО автомобилей в Казани с гарантией 1 год</h3>
+                      <p class="ds-p ds-muted">Принимаем легковые и коммерческие авто без очередей. Запчасти в наличии на складе, цену согласуем до начала работ.</p>
+                      <button type="button" class="ds-btn-main" data-inner-jump="auto-book">Выбрать время записи</button>
+                    </div>
+                    <div class="ds-card">
+                      <div style="font-size:13.5px;color:#D97706;font-weight:700;margin-bottom:8px;">БЛИЖАЙШИЕ ОКНА СЕГОДНЯ</div>
+                      <div class="mono" style="font-size:15px;margin-bottom:12px;">Бокс 1: 16:30 · Бокс 2: 18:00</div>
+                      <div class="ds-muted" style="font-size:14px;">Адрес: ул. Техническая, 41Б<br/>Ежедневно с 09:00 до 21:00</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ds-section" id="auto-price" style="border-top:1px solid #262D3D;">
+                  <h4 class="ds-h2">Прайс по категориям (переключается)</h4>
+                  <div class="ds-tab-bar" id="auto-cat-tabs">
+                    <button type="button" class="ds-tab is-active" data-cat="to">ТО и жидкости</button>
+                    <button type="button" class="ds-tab" data-cat="susp">Ходовая и тормоза</button>
+                    <button type="button" class="ds-tab" data-cat="diag">Диагностика</button>
+                  </div>
+                  <div class="ds-card" style="padding:8px 16px;">
+                    <table class="ds-table" id="auto-price-table"></table>
+                  </div>
+                </div>
+
+                <div class="ds-section" id="auto-book" style="border-top:1px solid #262D3D;">
+                  <div class="ds-two-col">
+                    <div>
+                      <h4 class="ds-h2">Запись на сервис</h4>
+                      <p class="ds-p ds-muted">Заполните форму ниже (можно тестовыми данными) и нажмите кнопку, чтобы увидеть, как заявка прилетает мастеру в Telegram.</p>
+                    </div>
+                    <form class="ds-card" id="auto-form" novalidate>
+                      <label class="ds-label">Имя
+                        <input class="ds-input" name="name" value="Алексей" required />
+                      </label>
+                      <label class="ds-label">Автомобиль и проблема
+                        <input class="ds-input" name="car" value="Kia Rio 2019, замена масла и колодок" required />
+                      </label>
+                      <label class="ds-label">Телефон
+                        <input class="ds-input" name="phone" value="+7 929 555-12-34" required />
+                      </label>
+                      <button type="submit" class="ds-btn-main" style="width:100%;">Отправить заявку в Telegram</button>
+                      <div class="ds-tg-preview" id="auto-tg-out"></div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        bind(rootEl) {
+          const prices = {
+            to: [
+              ["Замена масла ДВС + фильтр", "40 мин", "1 500 ₽"],
+              ["Замена масла в АКПП (аппаратная)", "1.5 ч", "3 800 ₽"],
+              ["Комплексное ТО (масло, 3 фильтра, осмотр)", "1 ч", "2 900 ₽"]
+            ],
+            susp: [
+              ["Замена передних тормозных колодок", "45 мин", "1 600 ₽"],
+              ["Замена стоек стабилизатора (пара)", "1 ч", "2 200 ₽"],
+              ["Сход-развал 3D (обе оси)", "50 мин", "2 400 ₽"]
+            ],
+            diag: [
+              ["Компьютерная диагностика (OBD2)", "30 мин", "1 200 ₽"],
+              ["Осмотр ходовой на подъёмнике", "30 мин", "800 ₽"],
+              ["Проверка авто перед покупкой", "1.5 ч", "3 500 ₽"]
+            ]
+          };
+          const table = rootEl.querySelector("#auto-price-table");
+          function drawPrice(cat) {
+            table.innerHTML = `<thead><tr><th>Услуга</th><th>Время</th><th>Цена</th></tr></thead><tbody>` +
+              prices[cat].map(([n, t, p]) => `<tr><td>${n}</td><td class="mono ds-muted">${t}</td><td class="mono" style="font-weight:700;">${p}</td></tr>`).join("") +
+              `</tbody>`;
+          }
+          drawPrice("to");
+          rootEl.querySelectorAll("#auto-cat-tabs .ds-tab").forEach(btn => {
+            btn.addEventListener("click", () => {
+              rootEl.querySelectorAll("#auto-cat-tabs .ds-tab").forEach(b => b.classList.remove("is-active"));
+              btn.classList.add("is-active");
+              drawPrice(btn.dataset.cat);
+            });
+          });
+          const form = rootEl.querySelector("#auto-form");
+          const out = rootEl.querySelector("#auto-tg-out");
+          form.addEventListener("submit", e => {
+            e.preventDefault();
+            const fd = new FormData(form);
+            const name = (fd.get("name") || "").toString().trim();
+            const car = (fd.get("car") || "").toString().trim();
+            const phone = (fd.get("phone") || "").toString().trim();
+            if (!name || !phone) {
+              out.textContent = "Ошибка: заполните имя и телефон.";
+              out.classList.add("is-visible");
+              return;
+            }
+            out.textContent = `[Telegram Bot -> Менеджер СТО]\nНовая заявка с autopro16.ru\nКлиент: ${name}\nАвто: ${car || "не указано"}\nТелефон: ${phone}`;
+            out.classList.add("is-visible");
+          });
+        }
+      },
+
+      remont: {
+        host: "remont16-kzn.ru",
+        path: "/smeta",
+        caption: "<strong>Сайт ремонта квартир:</strong> встроенный калькулятор сметы по площади и типу работ плюс передача параметров объекта менеджеру.",
+        specs: ["Калькулятор JS", "Срок: 4 дня", "от 15 000 ₽"],
+        bookmarks: [
+          { label: "Главная", target: "rem-hero" },
+          { label: "Калькулятор сметы", target: "rem-calc" },
+          { label: "Объекты", target: "rem-cases" }
+        ],
+        render() {
+          return `
+            <div class="ds-site ds-remont">
+              <div class="ds-nav">
+                <div class="ds-brand">РЕМОНТ 16</div>
+                <div class="ds-nav-links">
+                  <button type="button" class="ds-nav-link" data-inner-jump="rem-calc">Калькулятор</button>
+                  <button type="button" class="ds-nav-link" data-inner-jump="rem-cases">Сданные квартиры</button>
+                  <span class="mono">+7 (966) 240-96-20</span>
+                </div>
+                <button type="button" class="ds-nav-btn" data-inner-jump="rem-calc">Рассчитать смету</button>
+              </div>
+
+              <div class="ds-wrap">
+                <div class="ds-section" id="rem-hero">
+                  <div class="ds-hero-grid">
+                    <div>
+                      <h3 class="ds-h1">Ремонт квартир в Казани по фиксированной смете</h3>
+                      <p class="ds-p ds-muted">Составляем детальную смету до подписания договора. Оплата по факту закрытых этапов, еженедельный фотоотчёт в Telegram.</p>
+                      <button type="button" class="ds-btn-main" data-inner-jump="rem-calc">Посчитать цену своей квартиры</button>
+                    </div>
+                    <div class="blueprint-box">
+                      <div class="mono" style="font-size:13px;opacity:0.85;margin-bottom:10px;">ПЛАН ОБЪЕКТА · ЖК АРТ СИТИ</div>
+                      <div style="font-size:20px;font-weight:700;margin-bottom:8px;">62 м² · Капитальный</div>
+                      <div class="mono" style="font-size:13.5px;line-height:1.7;">Электрика и щит: 100%<br/>Стяжка + штукатурка: 100%<br/>Срок сдачи: 48 дней</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ds-section" id="rem-calc" style="border-top:1px solid #D8E0DC;">
+                  <h4 class="ds-h2">Калькулятор стоимости ремонта (двигайте ползунок)</h4>
+                  <div class="ds-two-col">
+                    <div class="ds-card">
+                      <label class="ds-label">Площадь квартиры: <span class="mono" id="rem-area-val">54 м²</span>
+                        <input type="range" id="rem-area" min="24" max="130" value="54" style="width:100%;margin-top:8px;accent-color:#1C5440;" />
+                      </label>
+                      <label class="ds-label">Тип ремонта
+                        <select class="ds-input" id="rem-type">
+                          <option value="5200">Косметический (5 200 ₽/м²)</option>
+                          <option value="9800" selected>Капитальный под ключ (9 800 ₽/м²)</option>
+                          <option value="14500">По дизайн-проекту (14 500 ₽/м²)</option>
+                        </select>
+                      </label>
+                      <label style="display:flex;align-items:center;gap:8px;font-size:14.5px;margin-bottom:8px;cursor:pointer;">
+                        <input type="checkbox" id="rem-elec" checked /> Полная замена электрики (+65 000 ₽)
+                      </label>
+                      <label style="display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;">
+                        <input type="checkbox" id="rem-plumb" /> Разводка сантехники (+48 000 ₽)
+                      </label>
+                    </div>
+
+                    <div class="ds-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                      <div>
+                        <div class="ds-muted" style="font-size:14px;">Предварительный расчёт работ:</div>
+                        <div class="mono" id="rem-total" style="font-size:30px;font-weight:700;color:#1C5440;margin:6px 0;">594 200 ₽</div>
+                        <div class="mono ds-muted" id="rem-days" style="font-size:14px;">Ориентир по сроку: ~45 дней</div>
+                      </div>
+                      <div>
+                        <button type="button" class="ds-btn-main" id="rem-send-btn" style="width:100%;">Отправить расчёт прорабу в Telegram</button>
+                        <div class="ds-tg-preview" id="rem-tg-out"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ds-section" id="rem-cases" style="border-top:1px solid #D8E0DC;">
+                  <h4 class="ds-h2">Недавние сдачи</h4>
+                  <div class="ds-two-col">
+                    <div class="ds-card">
+                      <strong>Двушка 58 м², Ново-Савиновский р-н</strong>
+                      <p class="ds-muted" style="font-size:14px;margin:6px 0 0;">Сделали перегородки, электрику, плитку в санузле и покраску стен за 44 дня. Итоговая смета: 575 000 ₽.</p>
+                    </div>
+                    <div class="ds-card">
+                      <strong>Студия 34 м², ЖК Весна</strong>
+                      <p class="ds-muted" style="font-size:14px;margin:6px 0 0;">Косметическая отделка от предчистовой с укладкой кварцвинила и сборкой кухни. Срок: 23 дня.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        bind(rootEl) {
+          const areaEl = rootEl.querySelector("#rem-area");
+          const areaVal = rootEl.querySelector("#rem-area-val");
+          const typeEl = rootEl.querySelector("#rem-type");
+          const elecEl = rootEl.querySelector("#rem-elec");
+          const plumbEl = rootEl.querySelector("#rem-plumb");
+          const totalEl = rootEl.querySelector("#rem-total");
+          const daysEl = rootEl.querySelector("#rem-days");
+          const outEl = rootEl.querySelector("#rem-tg-out");
+
+          function recalc() {
+            const area = Number(areaEl.value);
+            const rate = Number(typeEl.value);
+            let sum = area * rate;
+            if (elecEl.checked) sum += 65000;
+            if (plumbEl.checked) sum += 48000;
+            const days = Math.max(16, Math.round(area * (rate > 10000 ? 0.95 : rate > 7000 ? 0.78 : 0.48)));
+            areaVal.textContent = `${area} м²`;
+            totalEl.textContent = sum.toLocaleString("ru-RU") + " ₽";
+            daysEl.textContent = `Ориентир по сроку: ~${days} дней`;
+            return { area, sum, days, typeName: typeEl.options[typeEl.selectedIndex].text };
+          }
+          [areaEl, typeEl, elecEl, plumbEl].forEach(el => el.addEventListener("input", recalc));
+          recalc();
+
+          rootEl.querySelector("#rem-send-btn").addEventListener("click", () => {
+            const r = recalc();
+            outEl.textContent = `[Telegram -> Прораб Ремонт 16]\nРасчёт с сайта:\nПлощадь: ${r.area} м²\nТип: ${r.typeName}\nОценка: ${r.sum.toLocaleString("ru-RU")} ₽ (~${r.days} дн.)`;
+            outEl.classList.add("is-visible");
+          });
+        }
+      },
+
+      b2b: {
+        host: "termomat-b2b.ru",
+        path: "/catalog",
+        caption: "<strong>B2B-каталог производства:</strong> мгновенный поиск по артикулам, фильтр категорий и сборка коммерческого предложения в один клик.",
+        specs: ["Поиск + фильтры", "Корзина КП", "от 20 000 ₽"],
+        bookmarks: [
+          { label: "О заводе", target: "b2b-hero" },
+          { label: "Каталог с фильтрами", target: "b2b-cat" },
+          { label: "Запрос КП", target: "b2b-rfq" }
+        ],
+        render() {
+          return `
+            <div class="ds-site ds-b2b">
+              <div class="ds-nav">
+                <div class="ds-brand">ТЕРМОМАТ · ЗАВОД</div>
+                <div class="ds-nav-links">
+                  <button type="button" class="ds-nav-link" data-inner-jump="b2b-cat">Каталог</button>
+                  <button type="button" class="ds-nav-link" data-inner-jump="b2b-rfq">Запрос КП</button>
+                </div>
+                <button type="button" class="ds-nav-btn" data-inner-jump="b2b-rfq">Корзина КП (<span id="b2b-nav-cnt">0</span>)</button>
+              </div>
+
+              <div class="ds-wrap">
+                <div class="ds-section" id="b2b-hero">
+                  <div class="ds-hero-grid">
+                    <div>
+                      <h3 class="ds-h1">Промышленные термоматы для прогрева бетона и грунта</h3>
+                      <p class="ds-p ds-muted">Отгружаем напрямую с производства по РФ и СНГ. Выберите позиции в таблице ниже, чтобы сформировать заявку на счёт с НДС.</p>
+                    </div>
+                    <div class="ds-card">
+                      <div class="mono" style="font-size:13.5px;color:#1D4ED8;font-weight:700;">УСЛОВИЯ ПОСТАВКИ</div>
+                      <p style="margin:8px 0 0;font-size:14.5px;">Отгрузка со склада в день оплаты. Гарантия на нагревательные элементы 24 месяца.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ds-section" id="b2b-cat" style="border-top:1px solid #CFD7E6;">
+                  <h4 class="ds-h2">Каталог продукции (работают поиск и фильтры)</h4>
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px;">
+                    <input type="search" id="b2b-search" class="ds-input" placeholder="Поиск по названию или артикулу..." style="max-width:300px;margin:0;" />
+                    <button type="button" class="ds-pill is-active" data-bcat="all">Все</button>
+                    <button type="button" class="ds-pill" data-bcat="mat">Термоматы</button>
+                    <button type="button" class="ds-pill" data-bcat="tent">Тенты</button>
+                    <button type="button" class="ds-pill" data-bcat="ctrl">Автоматика</button>
+                  </div>
+                  <div class="ds-card" style="padding:6px 14px;overflow-x:auto;">
+                    <table class="ds-table" id="b2b-table"></table>
+                  </div>
+                </div>
+
+                <div class="ds-section" id="b2b-rfq" style="border-top:1px solid #CFD7E6;">
+                  <div class="ds-card">
+                    <h4 class="ds-h2" style="margin-bottom:8px;">Сформировать запрос КП</h4>
+                    <div id="b2b-cart-list" class="ds-muted" style="font-size:14.5px;margin-bottom:14px;">Добавьте позиции кнопкой «+ В КП» из таблицы выше.</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                      <button type="button" class="ds-btn-main" id="b2b-send-rfq">Отправить заявку в отдел продаж</button>
+                      <button type="button" class="ds-pill" id="b2b-clear-cart">Очистить КП</button>
+                    </div>
+                    <div class="ds-tg-preview" id="b2b-tg-out"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        bind(rootEl) {
+          const items = [
+            { sku: "TM-120", name: "Термомат строительный 1.2x3.2 м (400 Вт/м²)", cat: "mat", stock: "В наличии", price: 11400 },
+            { sku: "TM-150", name: "Термомат усиленный 1.5x3.2 м (500 Вт/м²)", cat: "mat", stock: "В наличии", price: 14900 },
+            { sku: "TM-GR2", name: "Термомат для отогрева грунта 1.2x2.4 м", cat: "mat", stock: "3 дня", price: 9800 },
+            { sku: "TN-406", name: "Тент утеплённый тарпаулин 4x6 м", cat: "tent", stock: "В наличии", price: 6200 },
+            { sku: "TN-608", name: "Тент ПВХ морозостойкий 6x8 м", cat: "tent", stock: "В наличии", price: 12800 },
+            { sku: "AT-80", name: "Шкаф управления и терморегуляции 8 каналов", cat: "ctrl", stock: "В наличии", price: 24500 }
+          ];
+          let activeCat = "all";
+          let query = "";
+          const cart = [];
+
+          const table = rootEl.querySelector("#b2b-table");
+          const cartList = rootEl.querySelector("#b2b-cart-list");
+          const navCnt = rootEl.querySelector("#b2b-nav-cnt");
+          const out = rootEl.querySelector("#b2b-tg-out");
+
+          function renderCart() {
+            navCnt.textContent = String(cart.length);
+            if (!cart.length) {
+              cartList.textContent = "Добавьте позиции кнопкой «+ В КП» из таблицы выше.";
+              return;
+            }
+            const sum = cart.reduce((a, b) => a + b.price, 0);
+            cartList.innerHTML = cart.map(c => `<span class="mono">${c.sku}</span> ${c.name} (${c.price.toLocaleString("ru-RU")} ₽)`).join("<br/>") +
+              `<div class="mono" style="margin-top:8px;font-weight:700;color:#15294A;">Итого ориентир: ${sum.toLocaleString("ru-RU")} ₽</div>`;
+          }
+
+          function drawTable() {
+            const filtered = items.filter(it => {
+              const catOk = activeCat === "all" || it.cat === activeCat;
+              const qOk = !query || (it.sku + " " + it.name).toLowerCase().includes(query);
+              return catOk && qOk;
+            });
+            if (!filtered.length) {
+              table.innerHTML = `<tbody><tr><td colspan="4" class="ds-muted">По запросу ничего не найдено. Сбросьте фильтр.</td></tr></tbody>`;
+              return;
+            }
+            table.innerHTML = `<thead><tr><th>Артикул</th><th>Наименование</th><th>Цена с НДС</th><th></th></tr></thead><tbody>` +
+              filtered.map(it => {
+                const cnt = cart.filter(x => x.sku === it.sku).length;
+                return `<tr>
+                <td class="mono">${it.sku}</td>
+                <td>${it.name}<div class="ds-muted" style="font-size:13px;">${it.stock}</div></td>
+                <td class="mono" style="font-weight:700;white-space:nowrap;">${it.price.toLocaleString("ru-RU")} ₽</td>
+                <td><button type="button" class="ds-pill${cnt ? " is-active" : ""}" data-add="${it.sku}">${cnt ? `В КП (${cnt})` : "+ В КП"}</button></td>
+              </tr>`;
+              }).join("") + `</tbody>`;
+            table.querySelectorAll("[data-add]").forEach(b => {
+              b.addEventListener("click", () => {
+                const found = items.find(x => x.sku === b.dataset.add);
+                if (found) {
+                  cart.push(found);
+                  renderCart();
+                  drawTable();
+                }
+              });
+            });
+          }
+          drawTable();
+
+          rootEl.querySelector("#b2b-clear-cart").addEventListener("click", () => {
+            cart.length = 0;
+            out.classList.remove("is-visible");
+            renderCart();
+            drawTable();
+          });
+
+          rootEl.querySelector("#b2b-search").addEventListener("input", e => {
+            query = e.target.value.trim().toLowerCase();
+            drawTable();
+          });
+          rootEl.querySelectorAll("[data-bcat]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              rootEl.querySelectorAll("[data-bcat]").forEach(x => x.classList.remove("is-active"));
+              btn.classList.add("is-active");
+              activeCat = btn.dataset.bcat;
+              drawTable();
+            });
+          });
+          rootEl.querySelector("#b2b-send-rfq").addEventListener("click", () => {
+            if (!cart.length) {
+              out.textContent = "Сначала добавьте хотя бы 1 позицию в КП.";
+              out.classList.add("is-visible");
+              return;
+            }
+            out.textContent = `[Webhook -> CRM / Telegram]\nЗапрос КП (${cart.length} поз.):\n` + cart.map(c => `- ${c.sku}: ${c.price} ₽`).join("\n");
+            out.classList.add("is-visible");
+          });
+        }
+      },
+
+      studio: {
+        host: "bricktobrick.ru",
+        path: "/projects",
+        caption: "<strong>Портфолио-сайт студии:</strong> строгая сетка, переключение реализованных проектов со спецификацией и запись на консультацию.",
+        specs: ["Редакционная сетка", "Срок: 4 дня", "от 15 000 ₽"],
+        bookmarks: [
+          { label: "Студия", target: "st-hero" },
+          { label: "Проекты", target: "st-proj" },
+          { label: "Консультация", target: "st-form" }
+        ],
+        render() {
+          return `
+            <div class="ds-site ds-studio">
+              <div class="ds-nav">
+                <div class="ds-brand">BRICK TO BRICK</div>
+                <div class="ds-nav-links">
+                  <button type="button" class="ds-nav-link" data-inner-jump="st-proj">Проекты</button>
+                  <button type="button" class="ds-nav-link" data-inner-jump="st-form">Обсудить объект</button>
+                </div>
+                <button type="button" class="ds-nav-btn" data-inner-jump="st-form">Записаться</button>
+              </div>
+
+              <div class="ds-wrap">
+                <div class="ds-section" id="st-hero">
+                  <h3 class="ds-h1" style="max-width:22ch;">Архитектура и жилые интерьеры без визуального шума</h3>
+                  <p class="ds-p ds-muted">Проектируем квартиры и дома в Казани с полным комплектом чертежей для строителей, спецификацией света и авторским надзором.</p>
+                </div>
+
+                <div class="ds-section" id="st-proj" style="border-top:1px solid #C8C8C8;">
+                  <h4 class="ds-h2">Выбранные проекты</h4>
+                  <div class="ds-two-col">
+                    <div class="ds-card">
+                      <div class="mono ds-muted" style="font-size:13px;margin-bottom:8px;">01 / ЖК САВИН ХАУС · 84 М²</div>
+                      <strong style="display:block;font-size:18px;margin-bottom:8px;">Квартира для семьи с мастер-спальней</strong>
+                      <p class="ds-muted" style="font-size:14.5px;margin:0 0 12px;">Объединили кухню с гостиной, скрыли системы хранения в нишах, заложили трековый и тёплый сценарный свет.</p>
+                      <div class="mono" style="font-size:13.5px;">Проект: 5 недель · Чертежей: 42 листа</div>
+                    </div>
+                    <div class="ds-card">
+                      <div class="mono ds-muted" style="font-size:13px;margin-bottom:8px;">02 / УЛ. КАСАТКИНА · 112 М²</div>
+                      <strong style="display:block;font-size:18px;margin-bottom:8px;">Двухуровневые апартаменты</strong>
+                      <p class="ds-muted" style="font-size:14.5px;margin:0 0 12px;">Натуральный дуб, микроцемент в санузлах, полная комплектация мебелью по индивидуальным размерам.</p>
+                      <div class="mono" style="font-size:13.5px;">Проект: 7 недель · Авторский надзор</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ds-section" id="st-form" style="border-top:1px solid #C8C8C8;">
+                  <div class="ds-card">
+                    <h4 class="ds-h2">Запрос на первую встречу</h4>
+                    <form id="st-contact-form" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;">
+                      <label class="ds-label" style="margin:0;">Площадь и ЖК
+                        <input class="ds-input" name="obj" value="78 м², ЖК Столичный" />
+                      </label>
+                      <label class="ds-label" style="margin:0;">Контакт (телефон или Telegram)
+                        <input class="ds-input" name="tel" value="@client_kzn" />
+                      </label>
+                      <button type="submit" class="ds-btn-main" style="height:42px;">Отправить</button>
+                    </form>
+                    <div class="ds-tg-preview" id="st-tg-out"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        },
+        bind(rootEl) {
+          const form = rootEl.querySelector("#st-contact-form");
+          const out = rootEl.querySelector("#st-tg-out");
+          form.addEventListener("submit", e => {
+            e.preventDefault();
+            const fd = new FormData(form);
+            const obj = (fd.get("obj") || "").toString().trim();
+            const tel = (fd.get("tel") || "").toString().trim();
+            if (!obj || !tel) {
+              out.textContent = "Ошибка: укажите объект и контакт для связи.";
+              out.classList.add("is-visible");
+              return;
+            }
+            out.textContent = `[Заявка с bricktobrick.ru]\nОбъект: ${obj}\nКонтакт: ${tel}`;
+            out.classList.add("is-visible");
+          });
+        }
+      }
+    };
+
+    // Browser State & History
+    const frame = document.getElementById("viewport-frame");
+    const stage = document.getElementById("viewport-stage");
+    const omniHost = document.getElementById("omni-host");
+    const omniPath = document.getElementById("omni-path");
+    const bmWrap = document.getElementById("bm-links");
+    const captionText = document.getElementById("caption-text");
+    const captionSpecs = document.getElementById("caption-specs");
+    const progressBar = document.getElementById("browser-progress-bar");
+    const btnBack = document.getElementById("btn-back");
+    const btnForward = document.getElementById("btn-forward");
+    const btnReload = document.getElementById("btn-reload");
+
+    const historyStack = ["auto"];
+    let historyIdx = 0;
+
+    function triggerProgress() {
+      progressBar.classList.remove("is-loading");
+      void progressBar.offsetWidth;
+      progressBar.classList.add("is-loading");
+    }
+
+    function updateNavButtons() {
+      btnBack.disabled = historyIdx <= 0;
+      btnForward.disabled = historyIdx >= historyStack.length - 1;
+    }
+
+    function loadTab(key, pushHistory = true) {
+      const site = SITES[key];
+      if (!site) return;
+      if (pushHistory && historyStack[historyIdx] !== key) {
+        historyStack.splice(historyIdx + 1);
+        historyStack.push(key);
+        historyIdx = historyStack.length - 1;
+      }
+      updateNavButtons();
+      triggerProgress();
+
+      document.querySelectorAll(".b-tab").forEach(t => {
+        const active = t.dataset.tab === key;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+
+      omniHost.textContent = site.host;
+      omniPath.textContent = site.path;
+      captionText.innerHTML = site.caption;
+      captionSpecs.innerHTML = site.specs.map(s => `<span class="spec-pill">${s}</span>`).join("");
+
+      function scrollInnerTo(targetId) {
+        const target = frame.querySelector("#" + targetId);
+        if (!target) return;
+        const innerNav = frame.querySelector(".ds-nav");
+        const navH = innerNav ? innerNav.getBoundingClientRect().height : 0;
+        const offset = target.getBoundingClientRect().top - frame.getBoundingClientRect().top + frame.scrollTop - navH - 4;
+        frame.scrollTo({ top: Math.max(0, offset), behavior: "smooth" });
+        const shortHash = targetId.split("-").slice(1).join("-");
+        omniPath.textContent = shortHash === "hero" ? site.path : `${site.path}#${shortHash}`;
+      }
+
+      bmWrap.innerHTML = site.bookmarks.map(b => `<button type="button" class="bm-btn" data-jump="${b.target}">${b.label}</button>`).join("");
+      bmWrap.querySelectorAll(".bm-btn").forEach(b => {
+        b.addEventListener("click", () => scrollInnerTo(b.dataset.jump));
+      });
+
+      frame.classList.remove("swap-anim");
+      void frame.offsetWidth;
+      frame.innerHTML = site.render();
+      frame.scrollTop = 0;
+      frame.classList.add("swap-anim");
+      site.bind(frame);
+
+      frame.querySelectorAll("[data-inner-jump]").forEach(el => {
+        el.addEventListener("click", e => {
+          e.preventDefault();
+          scrollInnerTo(el.dataset.innerJump);
+        });
+      });
+    }
+
+    document.querySelectorAll(".b-tab").forEach(btn => {
+      btn.addEventListener("click", () => loadTab(btn.dataset.tab, true));
+    });
+
+    document.querySelectorAll("[data-jump-tab]").forEach(el => {
+      el.addEventListener("click", () => loadTab(el.dataset.jumpTab, true));
+    });
+
+    btnBack.addEventListener("click", () => {
+      if (historyIdx > 0) {
+        historyIdx--;
+        loadTab(historyStack[historyIdx], false);
+      }
+    });
+
+    btnForward.addEventListener("click", () => {
+      if (historyIdx < historyStack.length - 1) {
+        historyIdx++;
+        loadTab(historyStack[historyIdx], false);
+      }
+    });
+
+    btnReload.addEventListener("click", () => {
+      loadTab(historyStack[historyIdx], false);
+    });
+
+    const tabOrder = ["auto", "remont", "b2b", "studio"];
+    document.getElementById("btn-next-tab").addEventListener("click", () => {
+      const cur = historyStack[historyIdx];
+      const next = tabOrder[(tabOrder.indexOf(cur) + 1) % tabOrder.length];
+      loadTab(next, true);
+    });
+
+    // Viewport Desktop / Mobile Switcher
+    const vpDesktop = document.getElementById("vp-desktop");
+    const vpMobile = document.getElementById("vp-mobile");
+    vpDesktop.addEventListener("click", () => {
+      stage.classList.remove("is-mobile-mode");
+      vpDesktop.classList.add("is-active");
+      vpMobile.classList.remove("is-active");
+    });
+    vpMobile.addEventListener("click", () => {
+      stage.classList.add("is-mobile-mode");
+      vpMobile.classList.add("is-active");
+      vpDesktop.classList.remove("is-active");
+    });
+
+    loadTab("auto", false);
+
+    // 3. Direct Brief Presets & Copy / Mailto
+    const PRESETS = {
+      landing: "Привет, Иван. Нужен одностраничный сайт для бизнеса (ниша: ...). Ссылка на карточку в 2ГИС или примеры: ... Заявки удобно получать в Telegram.",
+      figma: "Привет, Иван. Есть готовый макет в Figma, нужно сверстать и разместить на домене (...). Ссылка на макет: ...",
+      migrate: "Привет, Иван. Нужно перенести действующий сайт с конструктора (Wix / Tilda) на чистый код и мой домен. Адрес текущего сайта: ...",
+      catalog: "Привет, Иван. Нужен сайт с каталогом/калькулятором и отправкой заявок в Telegram или таблицу. Кратко о задаче: ..."
+    };
+    const briefArea = document.getElementById("brief-text");
+    const mailtoBtn = document.getElementById("mailto-btn");
+    const copyBriefBtn = document.getElementById("copy-brief-btn");
+    const copyFeedback = document.getElementById("copy-feedback");
+
+    function syncMailto() {
+      const subject = encodeURIComponent("Задача по сайту");
+      const body = encodeURIComponent(briefArea.value);
+      mailtoBtn.href = `mailto:riydzaki@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        briefArea.value = PRESETS[btn.dataset.preset];
+        syncMailto();
+      });
+    });
+
+    briefArea.value = PRESETS.landing;
+    syncMailto();
+    briefArea.addEventListener("input", syncMailto);
+
+    copyBriefBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(briefArea.value);
+      } catch (e) {
+        briefArea.select();
+        document.execCommand("copy");
+      }
+      copyFeedback.textContent = "Текст скопирован.";
+      setTimeout(() => { copyFeedback.textContent = ""; }, 2000);
+    });
+
+    // 4. Non-blocking scroll reveals
+    const reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
