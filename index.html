@@ -1223,7 +1223,7 @@
                 <select id="lead-source">
                   <option value="missed_call_sms" data-en="Text after a missed call" selected>СМС после пропущенного звонка</option>
                   <option value="web_form" data-en="Website form">Форма на сайте</option>
-                  <option value="telegram">telegram</option>
+                  <option value="telegram" data-en="Telegram">Telegram</option>
                   <option value="marketplace" data-en="Marketplace">Маркетплейс</option>
                   <option value="unknown_channel" data-en="Unknown source (test error)">Неизвестный канал (пример ошибки)</option>
                 </select>
@@ -1293,7 +1293,7 @@
             <button class="artifact-btn reveal is-active" style="--delay: 0ms;" type="button" role="tab" aria-selected="true" data-artifact="playwright">
               <strong data-en="Booking bot module">Модуль для бота бронирования</strong>
               <span class="artifact-file">demos/playwright_booking_bot.py</span>
-              <span class="artifact-why" data-en="Sets up one Playwright session per account, with its own proxy and saved login state. Retries after a delay. The site-specific booking code plugs in separately.">Готовит для каждого аккаунта отдельную сессию Playwright с прокси и сохранённым входом. После сбоя ждёт и повторяет попытку. Шаги бронирования для конкретного сайта подключаются отдельно.</span>
+              <span class="artifact-why" data-en="Sets up a browser session with a proxy and saved login state. Retries after a timeout. I adapt the booking steps to your site.">Готовит сессию браузера с прокси и сохранённым входом. При тайм-ауте повторяет попытку. Логику бронирования настраиваю под нужную площадку.</span>
               <span class="artifact-check" data-en="Tests cover session settings and retries">Тесты проверяют настройки сессии и повторную попытку</span>
             </button>
             <button class="artifact-btn reveal" style="--delay: 55ms;" type="button" role="tab" aria-selected="false" data-artifact="catalog">
