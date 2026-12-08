@@ -144,8 +144,6 @@
       z-index: 40;
       height: 64px;
       background: var(--bg-canvas);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-panel);
     }
 
@@ -317,6 +315,7 @@
     .portfolio {
       padding: 0 0 clamp(48px, 7vw, 88px);
       border-bottom: 1px solid var(--border-panel);
+      contain: layout style;
     }
 
     .portfolio h2 {
@@ -493,6 +492,7 @@
       padding: 64px 0;
       border-bottom: 1px solid var(--border-panel);
       background: var(--bg-canvas);
+      contain: layout style;
     }
 
     .section.section-band {
@@ -1108,11 +1108,7 @@
       opacity: 0.92;
       translate: 0 10px;
       transition: opacity 340ms var(--ease-enter) var(--delay, 0ms),
-        translate 340ms var(--ease-enter) var(--delay, 0ms),
-        background-color 160ms var(--ease-enter),
-        border-color 160ms var(--ease-enter),
-        color 160ms var(--ease-enter),
-        transform 140ms var(--ease-enter);
+        translate 340ms var(--ease-enter) var(--delay, 0ms);
     }
 
     .has-motion .reveal.is-visible {
@@ -1167,6 +1163,48 @@
       }
     }
 
+    @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero {
+        isolation: auto;
+        background: none;
+      }
+
+      .hero::before {
+        display: none;
+      }
+
+      .hero-rise,
+      .is-swapping,
+      .is-pulsing {
+        animation: none !important;
+      }
+
+      .has-motion .reveal {
+        opacity: 1 !important;
+        translate: none !important;
+        transition: none !important;
+      }
+
+      .site-id,
+      .nav-links a,
+      .btn-primary,
+      .btn-secondary,
+      .case-card,
+      .step-btn,
+      .tab-btn,
+      .field input,
+      .field select,
+      .field textarea,
+      .artifact-btn,
+      .handoff-col {
+        transition: none !important;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1189,7 +1227,8 @@
     } catch {
       // The stylesheet follows the system theme when storage is unavailable.
     }
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const isLowMotionEnv = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px), (hover: none) and (pointer: coarse)").matches;
+    if (!isLowMotionEnv && "IntersectionObserver" in window) {
       document.documentElement.classList.add("has-motion");
     }
   </script>
@@ -1720,7 +1759,7 @@
       };
 
       // Motion Helpers (GPU transform & opacity only)
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px), (hover: none) and (pointer: coarse)").matches;
       function triggerAnim(el, cls) {
         if (reduceMotion || !el) return;
         el.classList.remove(cls);

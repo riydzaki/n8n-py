@@ -128,9 +128,7 @@
       top: 0;
       z-index: 40;
       height: 64px;
-      background: color-mix(in srgb, var(--bg-canvas) 92%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: var(--bg-canvas);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -368,6 +366,7 @@
     .band {
       padding: 64px 0;
       border-bottom: 1px solid var(--border-subtle);
+      contain: layout style;
     }
 
     .band-alt {
@@ -1391,6 +1390,98 @@
         height: 560px;
       }
     }
+
+    @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal,
+      .viewport-frame,
+      .browser-progress-bar {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+
+      .btn-primary,
+      .btn-secondary,
+      .theme-btn,
+      .nav-links a,
+      .ledger-row,
+      .b-tab,
+      .b-tab-plus,
+      .chrome-icon-btn,
+      .vp-btn,
+      .bm-btn,
+      .preset-btn {
+        transition: none !important;
+      }
+
+      .browser-bezel,
+      :root[data-theme="dark"] .browser-bezel {
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .browser-bezel {
+        padding: 4px;
+        border-radius: 12px;
+      }
+
+      .browser-window {
+        border-radius: 8px;
+      }
+
+      .browser-bookmarks {
+        scrollbar-width: none;
+      }
+
+      .browser-bookmarks::-webkit-scrollbar {
+        display: none;
+      }
+
+      .bm-hint {
+        display: none;
+      }
+
+      .viewport-stage,
+      .viewport-stage.is-mobile-mode {
+        background-image: none;
+        padding: 0;
+      }
+
+      .viewport-frame,
+      .viewport-stage.is-mobile-mode .viewport-frame {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        overflow-x: clip;
+        overflow-y: visible;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .ds-nav {
+        position: static;
+        padding: 12px 14px;
+      }
+
+      .ds-wrap {
+        padding: 0 14px;
+      }
+
+      .ds-section {
+        padding: 20px 0;
+      }
+
+      .ds-h1 {
+        font-size: 23px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2278,10 +2369,15 @@
       function scrollInnerTo(targetId) {
         const target = frame.querySelector("#" + targetId);
         if (!target) return;
-        const innerNav = frame.querySelector(".ds-nav");
-        const navH = innerNav ? innerNav.getBoundingClientRect().height : 0;
-        const offset = target.getBoundingClientRect().top - frame.getBoundingClientRect().top + frame.scrollTop - navH - 4;
-        frame.scrollTo({ top: Math.max(0, offset), behavior: "smooth" });
+        if (frame.scrollHeight > frame.clientHeight + 4) {
+          const innerNav = frame.querySelector(".ds-nav");
+          const navH = innerNav ? innerNav.getBoundingClientRect().height : 0;
+          const offset = target.getBoundingClientRect().top - frame.getBoundingClientRect().top + frame.scrollTop - navH - 4;
+          frame.scrollTo({ top: Math.max(0, offset), behavior: "smooth" });
+        } else {
+          const top = target.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+        }
         const shortHash = targetId.split("-").slice(1).join("-");
         omniPath.textContent = shortHash === "hero" ? site.path : `${site.path}#${shortHash}`;
       }
@@ -2399,7 +2495,8 @@
 
     // 4. Non-blocking scroll reveals
     const reveals = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window) {
+    const skipReveal = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px), (hover: none) and (pointer: coarse)").matches;
+    if (!skipReveal && "IntersectionObserver" in window) {
       const io = new IntersectionObserver(entries => {
         entries.forEach(en => {
           if (en.isIntersecting) {
