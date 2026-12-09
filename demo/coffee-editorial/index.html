@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROAST &amp; PAPER — Спешелти кофейня · Демо-концепт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --bg-alt: #ece3d7;
+      --card: #fbf8f4;
+      --ink: #1b1411;
+      --muted: #6b5b52;
+      --accent: #a65c2e;
+      --accent-dark: #7d401c;
+      --line: rgba(27, 20, 17, 0.12);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .container { width: min(1140px, calc(100% - 32px)); margin: 0 auto; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(246, 241, 234, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { font-size: 22px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; color: var(--ink); }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent;
+      transition: transform .15s, background .2s, border-color .2s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 56px 0 64px; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent-dark); background: var(--bg-alt);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 20px; font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; font-weight: 500;
+      margin-bottom: 18px; letter-spacing: -0.01em;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 500px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .hero-meta {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+      padding-top: 22px; border-top: 1px solid var(--line);
+    }
+    .meta-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .meta-v { font-size: 14px; font-weight: 600; margin-top: 4px; }
+
+    /* Visual Frame (SVG composition instead of external stock) */
+    .hero-visual {
+      background: var(--ink); color: var(--bg); border-radius: 20px;
+      padding: 28px; position: relative; overflow: hidden; min-height: 410px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hero-visual svg { width: 100%; height: 250px; display: block; }
+    .visual-caption {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+      border-top: 1px solid rgba(246, 241, 234, 0.16); padding-top: 16px;
+    }
+    .visual-caption span { font-size: 12px; color: rgba(246, 241, 234, 0.7); }
+    .visual-caption strong { font-size: 20px; font-weight: 500; }
+
+    /* Sections */
+    section { padding: 68px 0; border-bottom: 1px solid var(--line); }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+      flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .sec-eyebrow {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--accent); font-weight: 600; margin-bottom: 6px;
+    }
+    h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 500; }
+
+    /* Menu */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all .15s;
+    }
+    .tab.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .menu-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    }
+    .menu-name { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+    .menu-desc { font-size: 13px; color: var(--muted); }
+    .menu-price { font-size: 17px; font-weight: 600; white-space: nowrap; color: var(--accent-dark); }
+    .menu-vol { display: block; font-size: 11px; color: var(--muted); text-align: right; font-weight: 500; }
+
+    /* Interior */
+    .interior-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+    .photo-card {
+      background: var(--bg-alt); border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .photo-art {
+      border-radius: 12px; height: 185px; margin-bottom: 14px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #2a1d17 0%, #5b3a28 100%);
+    }
+    .photo-art.light { background: linear-gradient(135deg, #dfd2c2 0%, #c6af97 100%); }
+    .photo-label { font-size: 15px; font-weight: 600; }
+    .photo-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    /* Location & Map */
+    .loc-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: stretch; }
+    .loc-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .loc-list { display: grid; gap: 16px; }
+    .loc-item strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
+    .loc-item span { font-size: 16px; font-weight: 500; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .map-frame {
+      border: 1px solid var(--line); border-radius: 18px; overflow: hidden; min-height: 320px;
+      background: #e5ddd1; position: relative;
+    }
+    .map-frame iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; }
+
+    footer { padding: 28px 0; font-size: 13px; color: var(--muted); }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hero-grid, .menu-grid, .interior-grid, .loc-grid { grid-template-columns: 1fr; }
+      .hero { padding: 34px 0 44px; }
+      .hero-meta { grid-template-columns: 1fr 1fr; }
+      .hero-visual { min-height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand serif">ROAST &amp; PAPER</a>
+      <nav class="nav-links">
+        <a href="#menu">Меню</a>
+        <a href="#interior">Интерьер</a>
+        <a href="#visit">Адрес и часы</a>
+      </nav>
+      <a href="#visit" class="btn btn-primary">Как добраться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Демо-концепт лендинга кофейни</div>
+          <h1 class="serif">Утренний фильтр, <em>свежая выпечка</em> и тихий стол у окна</h1>
+          <p>Готовим зерно светлой обжарки на эспрессо-машине и в воронке V60, печём круассаны к открытию и держим спокойный темп весь день.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+            <a href="https://t.me/" target="_blank" rel="noopener" class="btn btn-outline">Написать в Telegram</a>
+            <a href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <div class="meta-k">Будни</div>
+              <div class="meta-v">08:00 — 22:00</div>
+            </div>
+            <div>
+              <div class="meta-k">Выходные</div>
+              <div class="meta-v">09:00 — 23:00</div>
+            </div>
+            <div>
+              <div class="meta-k">С собой и внутри</div>
+              <div class="meta-v">Wi-Fi · Розетки · Dog-friendly</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="310" cy="70" r="56" stroke="#C27B43" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65"/>
+            <path d="M120 110 H270 V185 C270 218 242 242 205 242 H185 C148 242 120 218 120 185 V110 Z" stroke="#F6F1EA" stroke-width="2"/>
+            <path d="M270 128 H292 C308 128 318 140 318 156 C318 172 308 184 292 184 H270" stroke="#F6F1EA" stroke-width="2"/>
+            <path d="M98 244 H292" stroke="#C27B43" stroke-width="2"/>
+            <path d="M168 92 C168 74 182 70 180 50" stroke="#C27B43" stroke-width="2" stroke-linecap="round"/>
+            <path d="M202 92 C202 70 216 66 214 44" stroke="#C27B43" stroke-width="2" stroke-linecap="round"/>
+            <path d="M234 92 C234 76 246 72 244 56" stroke="#C27B43" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="visual-caption">
+            <div>
+              <span>ЛОТ НЕДЕЛИ · ЭФИОПИЯ ГУДЖИ</span><br />
+              <strong class="serif">Жасмин, бергамот и белый персик</strong>
+            </div>
+            <strong class="serif" style="color:#e7b185;">320 ₽</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">Меню кофейни</div>
+            <h2 class="serif">Напитки и свежая выпечка</h2>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-cat="coffee">Классика и фильтр</button>
+            <button class="tab" data-cat="season">Авторские</button>
+            <button class="tab" data-cat="bakery">Выпечка</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section id="interior">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">Пространство</div>
+            <h2 class="serif">Атмосфера и детали интерьера</h2>
+          </div>
+        </div>
+        <div class="interior-grid">
+          <div class="photo-card">
+            <div class="photo-art">
+              <svg width="260" height="140" viewBox="0 0 260 140" fill="none">
+                <rect x="20" y="25" width="90" height="90" rx="8" stroke="#E7B185" stroke-width="1.5"/>
+                <rect x="130" y="40" width="110" height="75" rx="8" stroke="#F6F1EA" stroke-width="1.5"/>
+                <circle cx="65" cy="70" r="22" stroke="#F6F1EA" stroke-width="1.5"/>
+                <path d="M150 95 L180 65 L205 85 L225 60" stroke="#E7B185" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="photo-label">Основной зал и контактный бар</div>
+              <div class="photo-sub">Место под ваше фото стойки La Marzocco и посадки у панорамных окон</div>
+            </div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-art light">
+              <svg width="220" height="140" viewBox="0 0 220 140" fill="none">
+                <rect x="35" y="20" width="150" height="100" rx="10" stroke="#4D3324" stroke-width="1.5"/>
+                <line x1="60" y1="52" x2="160" y2="52" stroke="#4D3324" stroke-width="1.5"/>
+                <line x1="60" y1="74" x2="135" y2="74" stroke="#A65C2E" stroke-width="1.5"/>
+                <line x1="60" y1="96" x2="115" y2="96" stroke="#4D3324" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="photo-label">Тихая зона с длинным столом</div>
+              <div class="photo-sub">Место под фото рабочего стола с розетками и полкой пачек зерна</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" style="border-bottom: none;">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-eyebrow">Контакты и карта</div>
+            <h2 class="serif">Ждём вас каждый день</h2>
+          </div>
+        </div>
+        <div class="loc-grid">
+          <div class="loc-card">
+            <div class="loc-list">
+              <div class="loc-item">
+                <strong>Адрес</strong>
+                <span>ул. Большая Никитская, 24 · вход со двора</span>
+              </div>
+              <div class="loc-item">
+                <strong>Часы работы</strong>
+                <span>Пн–Пт: 08:00–22:00 · Сб–Вс: 09:00–23:00</span>
+              </div>
+              <div class="loc-item">
+                <strong>Телефон и предзаказ</strong>
+                <span>+7 (999) 000-00-00</span>
+              </div>
+            </div>
+            <div class="social-row">
+              <a href="https://t.me/" target="_blank" rel="noopener" class="btn btn-primary">Telegram</a>
+              <a href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a>
+              <a href="https://yandex.ru/maps/" target="_blank" rel="noopener" class="btn btn-outline">Яндекс Карты ↗</a>
+              <a href="https://2gis.ru/" target="_blank" rel="noopener" class="btn btn-outline">2ГИС ↗</a>
+            </div>
+          </div>
+          <div class="map-frame">
+            <iframe
+              title="Карта расположения кофейни"
+              loading="lazy"
+              src="https://yandex.ru/map-widget/v1/?ll=37.603300%2C55.758200&z=16"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>ROAST &amp; PAPER · Демо-концепт лендинга кофейни (чистый HTML/CSS/JS, 60+ fps, адаптив под телефоны)</span>
+      <span>Сделано для демонстрации структуры и скорости загрузки</span>
+    </div>
+  </footer>
+
+  <script>
+    const MENU = {
+      coffee: [
+        { name: 'Эспрессо / Доппио', desc: 'Плотный орехово-шоколадный профиль на зерне из Бразилии', price: '220 ₽', vol: '30 / 60 мл' },
+        { name: 'Фильтр-кофе (V60 / батч)', desc: 'Меняем сорт каждую неделю: сейчас Эфиопия мытой обработки', price: '290 ₽', vol: '250 мл' },
+        { name: 'Флэт уайт', desc: 'Двойной эспрессо с шелковистой молочной пеной', price: '310 ₽', vol: '200 мл' },
+        { name: 'Капучино', desc: 'Классика на фермерском или овсяном молоке без доплат', price: '290 / 340 ₽', vol: '250 / 350 мл' },
+      ],
+      season: [
+        { name: 'Лавандовый раф на мёде', desc: 'Сливки, натуральный экстракт лаванды и липовый мёд', price: '370 ₽', vol: '300 мл' },
+        { name: 'Эспрессо-тоник с юдзу', desc: 'Освежающий микс со льдом, тоником и цедрой цитруса', price: '350 ₽', vol: '300 мл' },
+        { name: 'Пряный матча-латте', desc: 'Церемониальный зелёный чай с кардамоном и ванилью', price: '360 ₽', vol: '280 мл' },
+        { name: 'Какао на тёмном бельгийском', desc: '70% какао, щепотка морской соли и корица', price: '330 ₽', vol: '280 мл' },
+      ],
+      bakery: [
+        { name: 'Классический круассан', desc: 'На французском сливочном масле, выпекаем в 07:45', price: '240 ₽', vol: '85 г' },
+        { name: 'Булочка с кардамоном', desc: 'Скандинавское сдобное тесто со свежемолотой специей', price: '260 ₽', vol: '110 г' },
+        { name: 'Баскский чизкейк', desc: 'Карамелизированная корочка и кремовая середина', price: '390 ₽', vol: '150 г' },
+        { name: 'Тарт с лимонным курдом', desc: 'Хрустящая песочная основа и кислинка свежего лимона', price: '340 ₽', vol: '130 г' },
+      ],
+    };
+
+    const grid = document.getElementById('menuGrid');
+    function render(cat) {
+      grid.innerHTML = MENU[cat].map(i => `
+        <article class="menu-card">
+          <div>
+            <div class="menu-name">${i.name}</div>
+            <div class="menu-desc">${i.desc}</div>
+          </div>
+          <div>
+            <div class="menu-price">${i.price}</div>
+            <span class="menu-vol">${i.vol}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+    render('coffee');
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.cat);
+      });
+    });
+  </script>
+</body>
+</html>
