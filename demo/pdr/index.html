@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Удаление вмятин без покраски — демо</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #e9eee9; color: #17241d; font: 1rem/1.5 system-ui, sans-serif }
+main { width: min(100% - 2rem, 66rem); margin: clamp(2rem, 9vh, 7rem) auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 6vw, 6rem); align-items: center }
+h1 { font-size: clamp(2rem, 5.2vw, 4.7rem); line-height: 1.02; letter-spacing: -.055em; margin: .25em 0 }
+h2 { margin: 0 0 .4rem; line-height: 1.15 }
+p { margin: .6rem 0 }
+small { color: #43604e }
+section { padding: clamp(1rem, 4vw, 2rem); background: #fff; border: 1px solid #c7d2c8; border-radius: 1rem }
+label { display: block; font-weight: 650; margin-top: 1rem }
+select, button { width: 100%; padding: .65rem .8rem; min-height: 44px; border-radius: .45rem; font: inherit }
+select { border: 1px solid #647b69; color: inherit; background: #fff }
+button { margin-top: 1rem; border: 0; background: #214e38; color: #fff; cursor: pointer; font-weight: 700 }
+:focus-visible { outline: 3px solid #97610f; outline-offset: 3px }
+output { display: block; margin-top: .75rem }
+@media (max-width: 700px) { main { grid-template-columns: 1fr; margin-top: 1.25rem } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>Демо для мастерской PDR</small>
+<h1>Удаление вмятин без покраски</h1>
+<p>Выберите повреждённую деталь и узнайте, какие фото нужны мастеру для оценки.</p>
+</header>
+<section aria-labelledby="heading">
+<h2 id="heading">Подготовьте фото вмятины</h2>
+<form>
+<label for="panel">Где вмятина?</label>
+<select id="panel" required>
+<option value="">Выберите деталь</option>
+<option>Дверь</option><option>Крыло</option><option>Капот или крыша</option>
+</select>
+<button>Показать подсказку</button>
+<output aria-live="polite"></output>
+</form>
+<p><small>Данные остаются в браузере.</small></p>
+</section>
+</main>
+<script>
+const tips = {
+  'Дверь': 'Снимите дверь целиком, затем вмятину сбоку под углом.',
+  'Крыло': 'Снимите крыло целиком и крупно покажите вмятину рядом с аркой.',
+  'Капот или крыша': 'Снимите всю деталь и сделайте второй кадр вдоль поверхности, чтобы был виден профиль вмятины.'
+};
+const form = document.querySelector('form');
+const panel = document.querySelector('#panel');
+const result = document.querySelector('output');
+panel.addEventListener('change', () => { result.textContent = ''; });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  result.textContent = tips[panel.value];
+});
+</script>
+</body>
+</html>
