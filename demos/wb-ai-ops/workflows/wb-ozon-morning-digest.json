@@ -1,0 +1,436 @@
+{
+  "name": "WB и Ozon | Утренняя сводка · Демо-данные",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Moscow"
+  },
+  "description": "Демо-данные. Ежедневный CSV, сверка SKU и расчёты в коде. Локальная модель только комментирует итог. Укажите два chat ID и подключите Telegram перед включением.",
+  "nodes": [
+    {
+      "id": "7c876f0b-1223-4a2e-9f66-7aaab443cfab",
+      "name": "Инструкция",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -260
+      ],
+      "parameters": {
+        "width": 850,
+        "height": 190,
+        "color": 5,
+        "content": "## Демо-данные WB и Ozon\nФиксированный срез 27.12.2026. Сценарий выключен. Для запуска укажите токен в Telegram Credentials и замените SELLER_CHAT_ID и ADMIN_CHAT_ID. Не передавайте токен в узлы Code.\nCSV содержит два частичных отчёта и один просроченный. Их SKU пропускаем, остальное считаем."
+      }
+    },
+    {
+      "id": "6e67c9ae-6e0e-40f7-bdb0-396bf2bfb188",
+      "name": "Модель",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1090,
+        -260
+      ],
+      "parameters": {
+        "width": 665,
+        "height": 190,
+        "color": 4,
+        "content": "## Комментарий к сводке\nВ Ollama уходит только число сигналов по категориям. Проверьте адрес модели из среды n8n. При сбое в Telegram уйдёт рассчитанный текст без комментария, а в служебный чат поступит предупреждение."
+      }
+    },
+    {
+      "id": "39f42d77-82d7-4f62-8f87-a2057a19c8a7",
+      "name": "Ежедневно в 08:00 МСК",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f07542d0-75a7-43d8-b14a-988a05dbe91f",
+      "name": "Загрузить демо CSV",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        225,
+        0
+      ],
+      "parameters": {
+        "url": "https://riydzaki.github.io/n8n-py/demos/wb-ai-ops/data/wb-ozon-sku.csv",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "7eee0321-4ca8-4f8a-ba11-137ae495bcbd",
+      "name": "Прочитать строки",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        450,
+        0
+      ],
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "delimiter": ";",
+          "enableBOM": true,
+          "headerRow": true,
+          "encoding": "utf8"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "2cc541c4-1d3a-4b86-a717-8b41bddbac31",
+      "name": "Полнота и свежесть",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        675,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Демо-данные. Сверяемся с независимым списком, а не с числом строк в CSV.\nconst snapshot = '2026-12-27T08:00:00+03:00';\nconst expected = new Map();\nfor (let i = 0; i < 18; i++) expected.set('WB-' + (4101 + i), 'WB');\nfor (let i = 0; i < 18; i++) expected.set('OZ-' + (7201 + i), 'Ozon');\nconst groups = new Map();\nconst warnings = [];\nfor (const {json: row} of $input.all()) {\n  if (!expected.has(row.sku)) {\n    if (!warnings.length) warnings.push('В файле есть строки без известного SKU.');\n    continue;\n  }\n  if (!groups.has(row.sku)) groups.set(row.sku, []);\n  groups.get(row.sku).push(row);\n}\n\nfunction check(rows, market) {\n  if (!rows.length) return 'Пропуск в отчёте';\n  if (rows.length > 1) return 'Дубль в отчёте';\n  const r = rows[0];\n  if (r.market !== market || String(r.demo).toLowerCase() !== 'true') return 'Неверная площадка или нет метки демо';\n  if (r.report_status === 'partial') return 'Неполная выгрузка';\n  if (r.report_status === 'stale' || r.as_of !== snapshot) return 'Нет свежей выгрузки';\n  if (r.report_status !== 'ok') return 'Неизвестный статус отчёта';\n  for (const k of ['name','color','size']) {\n    if (typeof r[k] !== 'string' || !r[k].trim()) return 'Нет поля ' + k;\n  }\n  for (const k of ['stock','sales_per_day','price','competitor_price','cost','commission','logistics','ads','previous_margin_pct']) {\n    const n = Number(r[k]);\n    if (!/^-?\\d+(\\.\\d{1,2})?$/.test(String(r[k])) || Math.abs(n) > 1e9 ||\n        (k !== 'previous_margin_pct' && n < 0) || (k === 'stock' && !Number.isInteger(n)) ||\n        (['price','competitor_price'].includes(k) && !n)) return 'Пустое или неверное поле ' + k;\n  }\n}\n\nconst valid = [], held = [];\nfor (const [sku, market] of expected) {\n  const rows = groups.get(sku) || [];\n  const reason = check(rows, market);\n  if (reason) {\n    held.push({sku, reason});\n    warnings.push(`${sku}: ${reason}. Пересчёт приостановлен.`);\n  } else valid.push(rows[0]);\n}\nreturn [{json: {demo: true, snapshot, total: expected.size, valid, held, warnings}}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "50216489-5dc2-4aac-9b00-cfdff5de5b06",
+      "name": "Расчёт и текст",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Демо-данные. Денежные суммы в копейках, проценты в сотых долях.\nconst {valid, held, warnings, total, snapshot} = $input.first().json;\nconst cents = v => Math.round(Number(v) * 100);\nconst divide = (n, d) => Math.sign(n) * Math.floor((2 * Math.abs(n) + d) / (2 * d));\nconst counts = {stock: 0, margin: 0, price: 0, held: held.length};\nconst rows = valid.map(r => {\n  const price = cents(r.price);\n  const profit = price - cents(r.cost) - cents(r.commission) - cents(r.logistics) - cents(r.ads);\n  const margin = divide(profit * 10000, price);\n  const drop = cents(r.previous_margin_pct) - margin;\n  const gap = price - cents(r.competitor_price);\n  const rate = cents(r.sales_per_day);\n  const days = rate ? divide(Number(r.stock) * 10000, rate) / 100 : null;\n  const issues = [];\n  if (rate && Number(r.stock) * 100 < 7 * rate) issues.push('stock');\n  if (drop >= 500) issues.push('margin');\n  if (gap * 100 >= 8 * price) issues.push('price');\n  for (const issue of issues) counts[issue]++;\n  return {sku: r.sku, name: r.name, days, issues, ads: Number(r.ads),\n    profit: profit / 100, margin_pct: margin / 100, drop_pp: drop / 100,\n    discount_pct: divide(gap * 10000, price) / 100};\n});\nconst date = snapshot.slice(0,10).split('-').reverse().join('.');\nconst lines = [\n  `WB и Ozon · ${date} · ${snapshot.slice(11,16)} МСК · Демо-данные`,\n  `Проверено ${rows.length} из ${total} SKU.`,\n  `Риск дефицита: ${counts.stock}. Просадка маржи: ${counts.margin}. Демпинг: ${counts.price}.`,\n];\nfor (const [key, metric, sign, text, unit] of [\n  ['stock','days',1,'Запаса на',' дн.'],\n  ['price','discount_pct',-1,'Конкурент дешевле на','%.'],\n  ['margin','drop_pp',-1,'Маржа упала на',' п. п.'],\n]) {\n  const first = rows.filter(r => r.issues.includes(key) && (key !== 'margin' || r.ads))\n    .sort((a,b) => sign * (a[metric] - b[metric]))[0];\n  if (first) lines.push(`${first.sku} · ${first.name}. ${text} ${String(first[metric]).replace('.', ',')}${unit}`);\n}\nif (warnings.length) lines.push('Внимание! ' + warnings.join(' '));\nreturn [{json: {demo:true, counts, rows, held, warnings, telegram:lines.join('\\n')}}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "c9c9102f-36eb-4a1c-b107-81a641a6cb6e",
+      "name": "Комментарий Ollama",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { model: 'qwen2.5:3b', stream: false, options: {temperature: 0, num_predict: 64}, prompt: 'Демо-данные WB и Ozon. Дай одну короткую подсказку на русском, что менеджеру проверить первым. Не повторяй цифры, не придумывай причин, не меняй цены и рекламу. До 140 знаков. Число сигналов: риск дефицита ' + $json.counts.stock + ', снижение маржи ' + $json.counts.margin + ', демпинг ' + $json.counts.price + ', неполные данные ' + $json.counts.held } }}",
+        "options": {
+          "timeout": 25000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "5b9305d8-fdc6-47ed-8402-b2485df66278",
+      "name": "Добавить комментарий",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1410,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Никогда не передаём числа или рекомендации модели обратно в расчёт.\nconst report = $('Расчёт и текст').first().json;\nconst candidate = String($input.first().json.response || '').trim();\nconst safe = report.rows.length && /^[А-ЯЁа-яё ,.!?-]{8,140}$/.test(candidate) && !/[.!?].+\\S/.test(candidate);\nconst comment = safe ? '\\nКомментарий: ' + candidate : '';\nconst escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');\nreturn [{json:{demo:true, text:escape(report.telegram + comment)}}];"
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "59d47d0a-5c8c-4cd2-8576-14efda3a01b6",
+      "name": "Сводка продавцу",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1650,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "SELLER_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "webhookId": "348b8efc-128c-4681-b4d2-4b5d3725dd0f",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "c4e3854d-3d0d-4d6d-bb91-f21341757de2",
+      "name": "Есть предупреждения",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1160,
+        260
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3416f931-dfa0-4852-a120-01c48891e468",
+              "leftValue": "={{ $json.warnings.length > 0 }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "51a0196e-8176-4847-bd79-41ed6f3ff4ae",
+      "name": "Список задержек",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1410,
+        245
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "ADMIN_CHAT_ID",
+        "text": "={{ 'Демо-данные WB и Ozon. Проверьте выгрузку.\\n' + $json.warnings.join('\\n') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "webhookId": "3bcaefbc-e519-4d5f-915d-fbb8fba27a03"
+    },
+    {
+      "id": "2ce66be4-c4a9-4153-b815-a3996da2b10c",
+      "name": "Ошибка выполнения",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1650,
+        510
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "ADMIN_CHAT_ID",
+        "text": "=Демо-данные WB и Ozon. Сбой узла в запуске {{ $execution.id }}. Проверьте журнал n8n. При сбое модели сводка формируется без комментария.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "webhookId": "a633121e-dc2c-44e0-b4bc-d464391e6f5c"
+    }
+  ],
+  "connections": {
+    "Ежедневно в 08:00 МСК": {
+      "main": [
+        [
+          {
+            "node": "Загрузить демо CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Загрузить демо CSV": {
+      "main": [
+        [
+          {
+            "node": "Прочитать строки",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ошибка выполнения",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Прочитать строки": {
+      "main": [
+        [
+          {
+            "node": "Полнота и свежесть",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ошибка выполнения",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Полнота и свежесть": {
+      "main": [
+        [
+          {
+            "node": "Расчёт и текст",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ошибка выполнения",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Расчёт и текст": {
+      "main": [
+        [
+          {
+            "node": "Комментарий Ollama",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Есть предупреждения",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ошибка выполнения",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Комментарий Ollama": {
+      "main": [
+        [
+          {
+            "node": "Добавить комментарий",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Добавить комментарий",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Ошибка выполнения",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Добавить комментарий": {
+      "main": [
+        [
+          {
+            "node": "Сводка продавцу",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ошибка выполнения",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Есть предупреждения": {
+      "main": [
+        [
+          {
+            "node": "Список задержек",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Сводка продавцу": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Ошибка выполнения",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -330,6 +330,56 @@
       gap: 14px;
     }
 
+    .live-cases {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .live-cases .case-card {
+      grid-template-rows: 1fr auto;
+    }
+
+    .live-cases .case-copy {
+      padding: clamp(18px, 2.4vw, 32px);
+      align-content: stretch;
+      grid-template-rows: auto 1fr auto;
+      gap: 14px;
+    }
+
+    .live-cases .case-copy h3 {
+      font-size: clamp(1.35rem, 2.2vw, 1.94rem);
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .live-cases .case-preview {
+      min-height: 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 0;
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 16px clamp(18px, 2.4vw, 32px);
+    }
+
+    .live-cases .case-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 14px;
+      color: var(--text-muted);
+      font-size: .88rem;
+    }
+
+    .case-stats strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 720px) {
+      .live-cases { grid-template-columns: minmax(0, 1fr); }
+    }
+
     .case-card {
       display: grid;
       grid-template-rows: auto 1fr;
@@ -1278,6 +1328,30 @@
     <section class="portfolio" id="portfolio" aria-labelledby="portfolio-heading">
       <div class="container">
         <h2 class="hero-rise" id="portfolio-heading" style="--delay: 100ms;" data-en="Work samples">Примеры работ</h2>
+        <div class="live-cases">
+          <a class="case-card hero-rise" href="https://riydzaki.github.io/buyer-cabinet-demo/" aria-labelledby="case-buyer-title">
+            <div class="case-copy">
+              <h3 id="case-buyer-title" data-en="B2B buyer portal (Plazma-Online demo)">B2B кабинет покупателя (Plazma-Online demo)</h3>
+              <p class="case-summary" data-en="Check what the supplier has matched, see which item is still pending and download the invoice as a PDF.">Покупатель сверяет заявку с предложением поставщика, видит, какой товар ещё подбирает менеджер, и скачивает счёт в PDF.</p>
+              <span class="case-link-label"><span data-en="Open the buyer portal">Открыть кабинет</span> <span aria-hidden="true">↗</span></span>
+            </div>
+            <div class="case-preview case-stats">
+              <strong data-en="Demo order #853933">Демо-заявка № 853933</strong>
+              <span data-en="9 of 10 items matched">Подобрано 9 из 10 позиций</span>
+            </div>
+          </a>
+          <a class="case-card hero-rise" href="./demos/wb-ai-ops/" aria-labelledby="case-seller-title">
+            <div class="case-copy">
+              <h3 id="case-seller-title" data-en="AI assistant for WB/Ozon sellers (demo)">AI-помощник селлера WB/Ozon (демо)</h3>
+              <p class="case-summary" data-en="See what to restock, where margins fell and which competitors charge less. Items with incomplete data are flagged separately.">В сводке видно, что пора пополнить, где упала маржа и какие товары у конкурентов дешевле. Позиции с неполными данными отмечены отдельно.</p>
+              <span class="case-link-label"><span data-en="Open the morning report">Открыть утреннюю сводку</span> <span aria-hidden="true">↗</span></span>
+            </div>
+            <div class="case-preview case-stats">
+              <strong data-en="Demo data · 36 SKUs">Демо-данные · 36 SKU</strong>
+              <span data-en="8 at risk of running out">8 с риском дефицита</span>
+            </div>
+          </a>
+        </div>
         <div class="case-grid">
           <a class="case-card case-feature hero-rise" style="--delay: 145ms;" href="#pipeline" aria-labelledby="case-leads-title case-leads-link">
             <div class="case-copy">

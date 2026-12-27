@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <title>AI-помощник селлера WB/Ozon · Демо-данные</title>
+  <meta name="description" content="Демо-данные по 36 SKU на WB и Ozon. Проверка запаса, маржи, цен конкурентов и полноты утренней выгрузки.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><img src="mark.svg" width="32" height="32" alt="">Кабинет селлера</div>
+      <span class="demo"><i data-icon="flask"></i>Демо-данные</span>
+      <nav>
+        <a href="../../#portfolio"><i data-icon="left"></i>Портфолио</a>
+        <a href="workflows/wb-ozon-morning-digest.json" download><i data-icon="flow"></i>Сценарий n8n</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>AI-помощник селлера WB/Ozon</h1>
+        <div class="update" id="update" role="status">Загружаем демо-данные…</div>
+      </div>
+      <a class="button jump" href="#digest"><i data-icon="send"></i>Сводка в Telegram</a>
+    </div>
+    <div id="report" hidden>
+      <section id="metrics" aria-label="Аномалии по всем SKU"></section>
+      <div class="workspace">
+        <section class="panel inventory" aria-labelledby="inventory-title">
+          <div class="toolbar">
+            <h2 id="inventory-title">Товары <span id="count" aria-live="polite"></span></h2>
+            <div class="tabs" role="group" aria-label="Площадка">
+              <button data-market="" aria-pressed="true">Все</button>
+              <button data-market="WB" aria-pressed="false">WB</button>
+              <button data-market="Ozon" aria-pressed="false">Ozon</button>
+            </div>
+            <button id="export" class="button"><i data-icon="download"></i>Скачать CSV</button>
+          </div>
+          <div class="filters">
+            <label class="field search"><i data-icon="search"></i>
+              <input id="query" type="search" aria-label="Поиск по названию, артикулу или цвету" placeholder="Название или артикул">
+            </label>
+            <label class="field"><i data-icon="filter"></i>
+              <select id="issue" aria-label="Тип аномалии">
+                <option value="">Все статусы</option>
+                <option value="stock">Риск дефицита</option>
+                <option value="margin">Просадка маржи</option>
+                <option value="price">Демпинг</option>
+                <option value="held">На паузе</option>
+                <option value="ok">В норме</option>
+              </select><i data-icon="down"></i>
+            </label>
+            <label class="field"><i data-icon="sort"></i>
+              <select id="order" aria-label="Сортировка">
+                <option value="priority">По приоритету</option>
+                <option value="days">Меньше запас</option>
+                <option value="margin_pct">Ниже маржа</option>
+                <option value="discount_pct">Разница цен ↓</option>
+                <option value="name">По названию</option>
+              </select><i data-icon="down"></i>
+            </label>
+          </div>
+          <div class="grid-head row-grid" aria-hidden="true">
+            <span>Товар и артикул</span><span>Остаток</span><span>Маржа</span><span>Цена / конкурент</span><span>Статус</span>
+          </div>
+          <div id="items"></div>
+          <div id="empty" hidden>Товары не найдены. <button id="reset">Сбросить фильтры</button></div>
+          <div class="pagination">
+            <span id="range"></span>
+            <div class="pages" aria-label="Страницы">
+              <button id="prev" aria-label="Предыдущая страница"><i data-icon="left"></i></button>
+              <span id="page"></span>
+              <button id="next" aria-label="Следующая страница"><i data-icon="right"></i></button>
+            </div>
+          </div>
+        </section>
+        <aside id="digest" class="panel" aria-label="Предпросмотр утренней AI-сводки в Telegram">
+          <div class="chat-head">
+            <span class="plane"><i data-icon="send"></i></span>
+            <div><h2>Утренняя AI-сводка</h2><p>Предпросмотр в Telegram</p></div>
+            <button id="copy" aria-label="Скопировать сводку" title="Скопировать сводку"><i data-icon="copy"></i></button>
+          </div>
+          <div class="chat">
+            <div class="message" id="message"></div>
+            <div id="actions"></div>
+          </div>
+          <div class="note"><i data-icon="info"></i><span id="simulation" role="status">Симуляция. Действия видны только на этой странице.</span></div>
+        </aside>
+      </div>
+    </div>
+    <noscript>Для просмотра демо-данных и работы фильтров включите JavaScript.</noscript>
+  </main>
+  <footer class="wrap">
+    <span>Демо-данные · WB и Ozon</span>
+    <a href="data/wb-ozon-sku.csv" download>Исходный CSV</a>
+    <a href="data/report.json">Расчёты в JSON</a>
+    <a href="scripts/analyze_wb_ozon.py" download>Скрипт Python</a>
+    <a href="https://github.com/riydzaki/n8n-py/tree/main/demos/wb-ai-ops">Код и описание</a>
+  </footer>
+  <dialog id="detail" aria-labelledby="product-name">
+    <button id="close" aria-label="Закрыть" autofocus><i data-icon="close"></i></button>
+    <div id="detail-body"></div>
+  </dialog>
+</body>
+</html>
