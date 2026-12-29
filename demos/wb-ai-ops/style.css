@@ -46,6 +46,17 @@ a:hover, #reset, .update button:hover { color: var(--teal); text-decoration: und
 .button { justify-content: center; min-height: 38px; padding: 0 14px; border-radius: 8px; background: var(--teal); color: white; font-weight: 600; font-size: 13px }
 .button:not(:disabled):hover { background: #045a50; color: white; text-decoration: none }
 .jump { display: none }
+.report-tools { display: flex; flex-wrap: wrap; gap: 8px }
+.report-tools .button { min-height: 40px; white-space: nowrap }
+#watch { color: var(--teal); background: white; border: 1px solid #b5d8ce }
+#watch:hover { background: #eaf7f2 }
+#replay { width: min(1080px, 96vw) }
+#replay form { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px 10px 18px }
+#replay button { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 8px; background: var(--light) }
+#replay button:hover { background: #edf2f4 }
+#replay video { display: block; width: 100%; height: auto; max-height: 64dvh; background: #142a2f }
+#replay p { padding: 14px 18px 18px; color: var(--muted) }
+#replay a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px }
 #metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 22px }
 .panel, .metric { background: white; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 2px 3px #16262d04 }
 .stock { --tone: #b93e2a; --wash: #fff0ec; --bar: #e5674f }
@@ -226,7 +237,7 @@ dialog .reason b { display: block; margin-bottom: 2px }
   .message, .actions-row { font-size: 14px }
   #actions { margin-top: 9px }
   .heading { flex-wrap: wrap; gap: 12px }
-  .jump { min-height: 40px }
+  .report-tools .button { flex: auto; padding: 0 10px }
   footer { gap: 12px 18px }
 }
 @media (max-width: 570px) {
@@ -271,6 +282,7 @@ dialog .reason b { display: block; margin-bottom: 2px }
   .pages { gap: 7px }
 }
 @media (max-width: 375px) {
+  .report-tools .button { padding: 0 7px; gap: 5px }
   .metric-label i:first-child { display: none }
   .filters { grid-template-columns: 100% }
   .field:not(.search) i:first-child { display: inline-grid }

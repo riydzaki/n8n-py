@@ -2,6 +2,7 @@
 
 const $ = selector => document.querySelector(selector);
 const icons = {
+  play: "M6 4v16l13-8Z",
   flask: "M9 3h6m-5 0v7l-6 9q-.6 2 2 2h12q2.6 0 2-2l-6-9V3M8 14h8",
   left: "M20 12H4m7-7-7 7 7 7", right: "M4 12h16m-7-7 7 7-7 7",
   flow: "M6 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6v8m0 6a3 3 0 1 0 0-6 3 3 0 1 0 0 6M18 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6c0 8-12 3-12 8",
@@ -197,6 +198,28 @@ function openDetail(button) {
 }
 $("#close").onclick = () => dialog.close();
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+
+const replay = $("#replay");
+const video = $("#replay video");
+let openedByLink = false;
+function openReplay() {
+  openedByLink = location.hash === "#replay";
+  if (!video.poster) video.poster = "replay.webp";
+  if (!replay.open) replay.showModal();
+}
+$("#watch").onclick = openReplay;
+replay.onclick = event => { if (event.target === replay) replay.close(); };
+replay.onclose = () => {
+  if (replay.open) return;
+  video.pause();
+  if (openedByLink && location.hash === "#replay") history.replaceState(null, "", location.pathname + location.search);
+};
+function syncReplay() {
+  if (location.hash === "#replay") openReplay();
+  else if (replay.open) replay.close();
+}
+window.addEventListener("hashchange", syncReplay);
+syncReplay();
 document.addEventListener("click", event => {
   const opener = event.target.closest("[data-sku]");
   if (opener) openDetail(opener);

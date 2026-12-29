@@ -27,7 +27,10 @@
         <h1>AI-помощник селлера WB/Ozon</h1>
         <div class="update" id="update" role="status">Загружаем демо-данные…</div>
       </div>
-      <a class="button jump" href="#digest"><i data-icon="send"></i>Сводка в Telegram</a>
+      <div class="report-tools">
+        <button class="button" id="watch" aria-haspopup="dialog" aria-controls="replay" aria-label="Видео о пересчёте отчёта, 30 секунд"><i data-icon="play"></i>Видео · 30 с</button>
+        <a class="button jump" href="#digest"><i data-icon="send"></i>Сводка в Telegram</a>
+      </div>
     </div>
     <div id="report" hidden>
       <section id="metrics" aria-label="Аномалии по всем SKU"></section>
@@ -106,6 +109,14 @@
   <dialog id="detail" aria-labelledby="product-name">
     <button id="close" aria-label="Закрыть" autofocus><i data-icon="close"></i></button>
     <div id="detail-body"></div>
+  </dialog>
+  <dialog id="replay" aria-labelledby="replay-title">
+    <form method="dialog">
+      <h2 id="replay-title">Как Python пересчитывает отчёт</h2>
+      <button aria-label="Закрыть видео" autofocus><i data-icon="close"></i></button>
+    </form>
+    <video controls playsinline preload="none" width="1280" height="800" aria-labelledby="replay-title" aria-describedby="replay-summary" src="replay.mp4"></video>
+    <p id="replay-summary">В тестовой копии CSV меняю статус WB-4105 с partial на ok и запускаю скрипт. В расчёте теперь 34 товара из 36, запаса WB-4105 хватит на 16 дней. <a href="replay.mp4" download>Скачать видео без звука (645 КБ)</a></p>
   </dialog>
 </body>
 </html>

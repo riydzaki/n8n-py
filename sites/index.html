@@ -143,7 +143,8 @@
     .site-id {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-height: 40px;
       font-family: var(--font-sans);
       font-size: 15px;
       font-weight: 700;
@@ -151,12 +152,9 @@
       white-space: nowrap;
     }
 
-    .site-mark {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      background: var(--accent-fill);
-      display: inline-block;
+    .site-id:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .nav-links {
@@ -1008,6 +1006,7 @@
     .ds-auto {
       background: #12151C;
       color: #E5E8F0;
+      container-type: inline-size;
     }
     .ds-auto .ds-nav { background: #181C26; }
     .ds-auto .ds-nav-btn, .ds-auto .ds-btn-main { background: #D97706; color: #111318; font-weight: 700; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; font-size: 14px; }
@@ -1044,6 +1043,7 @@
     .ds-b2b {
       background: #F4F6FA;
       color: #131B2B;
+      container-type: inline-size;
     }
     .ds-b2b .ds-nav { background: #15294A; color: #EFF3FA; }
     .ds-b2b .ds-nav-btn, .ds-b2b .ds-btn-main { background: #1D4ED8; color: #F8FAFC; font-weight: 600; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; font-size: 14px; }
@@ -1053,6 +1053,57 @@
     .ds-b2b .ds-pill { padding: 6px 12px; border-radius: 5px; border: 1px solid #B5C2D6; background: #FFFFFF; color: #1E2C44; font-size: 13.8px; font-weight: 600; cursor: pointer; }
     .ds-b2b .ds-pill.is-active { background: #15294A; color: #EFF3FA; border-color: #15294A; }
     .ds-b2b .ds-tg-preview { background: #EAF1FF; border: 1px solid #1D4ED8; color: #122959; }
+
+    /* Fit both an actual phone and the phone preview on desktop. */
+    @container (max-width: 460px) {
+      .ds-b2b .ds-nav {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .ds-b2b .ds-brand span {
+        display: none;
+      }
+      .ds-b2b .ds-nav-btn {
+        padding-inline: 10px;
+      }
+      .ds-table,
+      .ds-table tbody {
+        display: block;
+      }
+      .ds-table thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .ds-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px;
+        align-items: center;
+        padding: 12px 0;
+      }
+      .ds-table tr + tr {
+        border-top: 1px solid rgba(128, 128, 128, 0.3);
+      }
+      .ds-table td {
+        padding: 0;
+        border: 0;
+      }
+      .ds-table td:first-child,
+      #b2b-table td:nth-child(2) {
+        grid-column: 1 / -1;
+      }
+      #b2b-table td:nth-child(3)::after {
+        content: " с НДС";
+        font: 13px var(--font-sans);
+        color: #4A566E;
+      }
+      #b2b-table .ds-pill {
+        min-height: 38px;
+      }
+    }
 
     /* Demo 4: Brick to Brick (Monochrome Architectural Studio) */
     .ds-studio {
@@ -1391,6 +1442,12 @@
       }
     }
 
+    @media (max-width: 380px) {
+      .site-owner {
+        display: none;
+      }
+    }
+
     @media (max-width: 768px), (hover: none) and (pointer: coarse) {
       html {
         scroll-behavior: auto;
@@ -1487,9 +1544,9 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#" class="site-id">
-        <span class="site-mark" aria-hidden="true"></span>
-        <span>Иван / Сайты и вёрстка</span>
+      <a href="../" class="site-id" aria-label="Портфолио Ивана">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H2m5-5L2 8l5 5"/></svg>
+        <span>Портфолио<span class="site-owner"> Ивана</span></span>
       </a>
       <nav class="nav-links" aria-label="Разделы">
         <a href="#showcase">Сайты в браузере</a>
@@ -2088,7 +2145,7 @@
           return `
             <div class="ds-site ds-b2b">
               <div class="ds-nav">
-                <div class="ds-brand">ТЕРМОМАТ · ЗАВОД</div>
+                <div class="ds-brand">ТЕРМОМАТ<span> · ЗАВОД</span></div>
                 <div class="ds-nav-links">
                   <button type="button" class="ds-nav-link" data-inner-jump="b2b-cat">Каталог</button>
                   <button type="button" class="ds-nav-link" data-inner-jump="b2b-rfq">Запрос КП</button>

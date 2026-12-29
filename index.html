@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-en="Ivan | Automation with n8n and Python">Иван | Автоматизация на n8n и Python</title>
+  <title data-en="Ivan Frolov | Internal tools and automation">Иван Фролов | Внутренние сервисы и автоматизация</title>
+  <meta name="description" content="Портфолио Ивана Фролова. Отчёт по товарам WB/Ozon, кабинет покупателя и обработка заявок в n8n. Демо, исходный код и тесты." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Иван | Автоматизация на n8n и Python" />
-  <meta property="og:description" content="Подключаю формы сайта к Telegram и CRM, собираю цены и наличие товаров в CSV. Делаю Telegram-ботов для приёма заказов." />
-  <meta property="og:image" content="https://riydzaki.github.io/n8n-py/assets/telegram-preview.png" />
+  <meta property="og:title" content="Иван Фролов | Внутренние сервисы и автоматизация" />
+  <meta property="og:description" content="Портфолио Ивана Фролова. Отчёт по товарам WB/Ozon, кабинет покупателя и обработка заявок в n8n. Демо, исходный код и тесты." />
+  <meta property="og:image" content="https://riydzaki.github.io/n8n-py/assets/portfolio-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Иван. Автоматизация на n8n и Python, обработка заявок, парсеры и Telegram-боты." />
+  <meta property="og:image:alt" content="Иван Фролов. Отчёт по товарам WB/Ozon и кабинет покупателя." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23171614%22%2F%3E%3Cpath%20fill%3D%22%23fbf9f5%22%20d%3D%22M8%207h8a6%206%200%200%201%202%2011.7L23%2025h-5l-4.5-6H12v6H8V7zm4%204v4h4a2%202%200%200%200%200-4h-4z%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%2224%22%20r%3D%222.4%22%20fill%3D%22%23d6d0c4%22%2F%3E%3C%2Fsvg%3E" />
   <style>
     :root {
@@ -167,10 +168,6 @@
       text-underline-offset: 4px;
     }
 
-    .site-id span {
-      color: var(--accent-border);
-    }
-
     .nav-links {
       display: flex;
       align-items: center;
@@ -247,7 +244,7 @@
     .hero {
       position: relative;
       isolation: isolate;
-      padding: clamp(42px, 7vw, 100px) 0 clamp(36px, 6vw, 80px);
+      padding: clamp(34px, 4.7vw, 68px) 0 clamp(36px, 5vw, 70px);
       background: radial-gradient(
         ellipse at 92% 20%,
         light-dark(
@@ -274,9 +271,9 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
       gap: clamp(24px, 5vw, 68px);
-      align-items: end;
+      align-items: center;
     }
 
     .hero-grid > *,
@@ -289,19 +286,20 @@
     h1 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(2.35rem, 6vw, 5.2rem);
-      line-height: 1;
+      font-size: clamp(2rem, 4.6vw, 4.1rem);
+      line-height: 1.04;
       letter-spacing: -0.045em;
       font-weight: 700;
-      max-width: 16ch;
+      max-width: 21ch;
       text-wrap: balance;
       color: var(--text-primary);
     }
 
     .hero-lead {
-      margin: 0 0 28px;
+      text-wrap: pretty;
+      margin: 0 0 20px;
       color: var(--text-body);
-      font-size: 1.1rem;
+      font-size: 1.06rem;
       line-height: 1.65;
       max-width: 52ch;
     }
@@ -319,8 +317,9 @@
     }
 
     .portfolio h2 {
-      margin: 0 0 20px;
-      font-size: clamp(1.7rem, 3.4vw, 3rem);
+      margin: 0;
+      font-size: clamp(1.48rem, 2.2vw, 2rem);
+      line-height: 1.2;
       letter-spacing: -0.035em;
     }
 
@@ -330,55 +329,175 @@
       gap: 14px;
     }
 
-    .live-cases {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
+    .site-id, .video-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .live-cases .case-card {
-      grid-template-rows: 1fr auto;
-    }
-
-    .live-cases .case-copy {
-      padding: clamp(18px, 2.4vw, 32px);
-      align-content: stretch;
-      grid-template-rows: auto 1fr auto;
-      gap: 14px;
-    }
-
-    .live-cases .case-copy h3 {
-      font-size: clamp(1.35rem, 2.2vw, 1.94rem);
-      letter-spacing: -0.025em;
-      text-wrap: balance;
-    }
-
-    .live-cases .case-preview {
-      min-height: 0;
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 0;
-      border-radius: 0 0 var(--radius) var(--radius);
-      padding: 16px clamp(18px, 2.4vw, 32px);
-    }
-
-    .live-cases .case-stats {
+    .tech-line, .project-stack {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 4px 14px;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: .85rem;
+      line-height: 1.4;
       color: var(--text-muted);
-      font-size: .88rem;
-    }
-
-    .case-stats strong {
-      color: var(--text-primary);
       font-weight: 600;
     }
 
-    @media (max-width: 720px) {
-      .live-cases { grid-template-columns: minmax(0, 1fr); }
+    .tech-line {
+      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      color: var(--text-body);
+      font-size: .96rem;
     }
+
+    .tech-line span { color: var(--border-control); }
+    .more-projects { padding-top: 20px; }
+    .projects-heading, .more-projects {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .profile-link,
+    .project-links a {
+      color: var(--text-body);
+      text-underline-offset: 4px;
+      font-size: .94rem;
+      font-weight: 600;
+    }
+
+    .profile-link { flex: none; }
+    .profile-link:hover, .project-links a:hover { color: var(--text-primary); }
+    .live-cases {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .project {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      border: 1px solid var(--border-panel);
+      background: var(--bg-surface);
+      min-width: 0;
+      --pad: clamp(18px, 2.2vw, 30px);
+      --tint: light-dark(#dceae4, #1d312d);
+      --ink: light-dark(#146455, #89d3b9);
+      transition: border-color .2s ease;
+    }
+
+    .buyer {
+      --tint: light-dark(#eee0d5, #382a24);
+      --ink: light-dark(#92451e, #f8b288);
+    }
+
+    .project-head {
+      background: var(--tint);
+      padding: var(--pad) var(--pad) 18px;
+      border-radius: 11px 11px 0 0;
+    }
+
+    .project-stack { color: var(--ink); }
+    .project h3 {
+      font: 700 clamp(1.34rem, 2vw, 1.85rem)/1.13 var(--font-display);
+      margin: 8px 0 0;
+      letter-spacing: -.025em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .project-picture {
+      padding: 0 var(--pad);
+      overflow: hidden;
+      background: var(--tint);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .project-picture img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px 6px 0 0;
+      box-shadow: 0 3px 15px rgb(34 31 20 / 12%);
+    }
+
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 16px;
+      padding: 20px var(--pad) 14px;
+    }
+
+    .project-info p {
+      margin: 0;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 16px;
+    }
+
+    .project-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .project-links a:not(.project-open) { position: relative; }
+    .project-links .project-open { margin-right: auto; font-weight: 700; color: var(--ink); }
+    .project-open::after { content: "↗"; margin-left: 6px; }
+    .project-open::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+    }
+
+    .project-open:focus-visible::before { outline: 2px solid var(--ink); }
+    .project:has(.project-open:hover) { border-color: var(--ink); }
+    .project:has(.project-open:hover) .project-open { text-decoration-thickness: 2px; }
+
+    @media (max-width: 780px) {
+      .live-cases { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      .project-info { gap: 8px; padding-block: 14px 10px; }
+      .project-info p { font-size: .98rem; }
+    }
+
+    @media (max-width: 520px) {
+      .projects-heading, .more-projects { margin-bottom: 14px; }
+      :is(.projects-heading, .more-projects) h2 { font-size: 1.35rem; letter-spacing: -.02em; }
+      .profile-link { font-size: .86rem; }
+      .tech-line { margin-bottom: 10px; font-size: .83rem; }
+      .hero-actions { gap: 8px; }
+      .hero-actions a { font-size: .88rem; padding: 0 12px; }
+      .site-id { gap: 7px; }
+      .site-id svg { width: 24px; }
+      .project-links { column-gap: 14px; }
+    }
+
+    @media (max-width: 380px) {
+      .site-id svg { display: none; }
+      .hero-actions a { font-size: .83rem; padding-inline: 9px; }
+      .project-links { column-gap: 10px; }
+      .project-links a { font-size: .86rem; }
+      .project-stack { font-size: .78rem; }
+      :is(.projects-heading, .more-projects) h2 { font-size: 1.19rem; }
+    }
+
 
     .case-card {
       display: grid;
@@ -1037,7 +1156,15 @@
       }
     }
 
+    @media (min-width: 961px) and (max-width: 1090px) {
+      .hero-actions .btn-primary, .hero-actions .btn-secondary { padding-inline: 14px; }
+    }
+
     @media (max-width: 960px) {
+      h1 { font-size: clamp(1.7rem, 8.6vw, 3.45rem); }
+      .hero-lead { max-width: 62ch; }
+      .hero-grid { gap: 20px; }
+      .nav-links { display: none; }
       .hero-grid,
       .workbench,
       .code-split,
@@ -1051,10 +1178,6 @@
     }
 
     @media (max-width: 860px) {
-      .nav-links {
-        display: none;
-      }
-
       .topbar-inner {
         gap: 8px;
       }
@@ -1086,9 +1209,9 @@
     }
 
     @media (max-width: 480px) {
-      .site-stack {
-        display: none;
-      }
+      .hero-lead { font-size: 1rem; line-height: 1.5; }
+      .hero-grid { gap: 15px; }
+      .hero { padding-block: 26px 32px; }
 
       .topbar-actions {
         gap: 6px;
@@ -1288,12 +1411,22 @@
 
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="site-id"><b data-en="Ivan">Иван</b> <span class="site-stack">/ n8n + Python</span></a>
+      <a href="#top" class="site-id">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect width="30" height="30" rx="8" fill="currentColor"/>
+          <path d="M7 10h10a3 3 0 0 1 3 3v7M7 20h4a3 3 0 0 0 3-3v-4a3 3 0 0 1 3-3h6" fill="none" stroke="var(--accent-ink)" stroke-width="2.2"/>
+          <circle cx="7" cy="10" r="2" fill="var(--accent-ink)"/>
+          <circle cx="7" cy="20" r="2" fill="var(--accent-ink)"/>
+          <circle cx="22" cy="10" r="2.5" fill="#68c7ac"/>
+        </svg>
+        <b data-en="Ivan Frolov">Иван Фролов</b>
+      </a>
       <nav class="nav-links" aria-label="Основная навигация" data-en-label="Primary">
-        <a href="#services" data-en="Services">Услуги</a>
-        <a href="#portfolio" data-en="Portfolio">Работы</a>
+        <a href="#portfolio" data-en="Projects">Проекты</a>
+        <a href="#pipeline" data-en="n8n demo">Демо n8n</a>
         <a href="#code" data-en="Source code">Исходники</a>
-        <a href="#handoff" data-en="Setup">Запуск</a>
+        <a href="./sites/" data-en="Web design">Сайты</a>
+        <a href="#services" data-en="Services">Услуги</a>
       </nav>
       <div class="topbar-actions">
         <button class="tab-btn" id="theme-toggle" type="button" aria-label="Сменить тему">
@@ -1306,7 +1439,7 @@
           </svg>
         </button>
         <button class="tab-btn" id="language-toggle" type="button" lang="en" aria-label="Switch to English">EN</button>
-        <a class="btn-primary" href="https://t.me/riydzakidev" target="_blank" rel="noopener noreferrer" data-en="Message on Telegram">Написать в Telegram</a>
+        <a class="btn-primary" href="https://t.me/riydzakidev" target="_blank" rel="noopener noreferrer">Telegram</a>
       </div>
     </div>
   </header>
@@ -1314,12 +1447,18 @@
   <main id="main-content" tabindex="-1">
     <section class="hero" id="top">
       <div class="container hero-grid">
-        <h1 class="hero-rise" data-en="Website inquiries in Telegram and product prices in a spreadsheet">Заявки с сайта в Telegram, цены товаров в таблице</h1>
+        <div class="hero-rise">
+          <p class="tech-line">Python <span>/</span> TypeScript <span>/</span> n8n</p>
+          <h1 data-en="Internal tools and automation">Внутренние сервисы и автоматизация</h1>
+        </div>
         <div class="hero-rise" style="--delay: 55ms;">
-          <p class="hero-lead" data-en="I connect website forms to sales chats and CRMs, export product catalogs to CSV and build Telegram bots for orders.">Подключаю формы сайта к чату менеджеров и CRM, выгружаю каталоги в CSV и делаю Telegram-ботов для заказов.</p>
+          <p class="hero-lead" data-en="I write code with Codex and build workflows in n8n. Try the demos to see how the tools handle missing stock data or an invoice that covers only part of an order.">Пишу код с помощью Codex, собираю сценарии в n8n. В демо можно проверить, что произойдёт, если в отчёте не хватит данных или поставщик выставит счёт только на часть заказа.</p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#portfolio" data-en="View work samples">Смотреть работы</a>
-            <a class="btn-secondary" href="https://github.com/riydzaki" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn-primary" href="#portfolio" data-en="View projects">Смотреть проекты</a>
+            <a class="btn-secondary video-link" href="./demos/wb-ai-ops/#replay">
+              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.5a1 1 0 0 1 1.53-.85l9 5.5a1 1 0 0 1 0 1.7l-9 5.5A1 1 0 0 1 3 13.5Z"/></svg>
+              <span data-en="Video, 30 s">Видео, 30 с</span>
+            </a>
           </div>
         </div>
       </div>
@@ -1327,30 +1466,45 @@
 
     <section class="portfolio" id="portfolio" aria-labelledby="portfolio-heading">
       <div class="container">
-        <h2 class="hero-rise" id="portfolio-heading" style="--delay: 100ms;" data-en="Work samples">Примеры работ</h2>
+        <div class="projects-heading">
+          <h2 class="hero-rise" id="portfolio-heading" data-en="Selected projects">Избранные проекты</h2>
+          <a href="https://github.com/riydzaki" class="profile-link">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
         <div class="live-cases">
-          <a class="case-card hero-rise" href="https://riydzaki.github.io/buyer-cabinet-demo/" aria-labelledby="case-buyer-title">
-            <div class="case-copy">
-              <h3 id="case-buyer-title" data-en="B2B buyer portal (Plazma-Online demo)">B2B кабинет покупателя (Plazma-Online demo)</h3>
-              <p class="case-summary" data-en="Check what the supplier has matched, see which item is still pending and download the invoice as a PDF.">Покупатель сверяет заявку с предложением поставщика, видит, какой товар ещё подбирает менеджер, и скачивает счёт в PDF.</p>
-              <span class="case-link-label"><span data-en="Open the buyer portal">Открыть кабинет</span> <span aria-hidden="true">↗</span></span>
+          <article class="project hero-rise seller" aria-labelledby="case-seller-title">
+            <div class="project-head">
+              <p class="project-stack" data-en="Personal demo · Python / n8n">Личный проект · Python / n8n</p>
+              <h3 id="case-seller-title" data-en="WB/Ozon seller dashboard">Отчёт для продавца WB/Ozon</h3>
             </div>
-            <div class="case-preview case-stats">
-              <strong data-en="Demo order #853933">Демо-заявка № 853933</strong>
-              <span data-en="9 of 10 items matched">Подобрано 9 из 10 позиций</span>
+            <div class="project-picture"><img src="assets/seller.jpg" width="1180" height="554" alt="" /></div>
+            <div class="project-info">
+              <p data-en="My Python script calculates margins and days of stock left. It processed 33 of the 36 sample products and skipped two with incomplete records and one with outdated data.">Написал скрипт, который считает маржу и прогнозирует, на сколько дней хватит товара. В расчёт попали 33 из 36 тестовых позиций. По двум не хватило данных, ещё у одной они устарели.</p>
+              <div class="project-links">
+                <a class="project-open" href="./demos/wb-ai-ops/" data-en="Open dashboard" data-en-label="Open the WB/Ozon demo" aria-label="Открыть демо WB/Ozon">Открыть отчёт</a>
+                <a href="https://github.com/riydzaki/n8n-py/tree/main/demos/wb-ai-ops" data-en="Source" data-en-label="WB/Ozon source code" aria-label="Код WB/Ozon">Код</a>
+                <a href="https://github.com/riydzaki/n8n-py/blob/main/tests/test_wb_ozon.py" data-en="Tests" data-en-label="WB/Ozon tests" aria-label="Тесты WB/Ozon">Тесты</a>
+              </div>
             </div>
-          </a>
-          <a class="case-card hero-rise" href="./demos/wb-ai-ops/" aria-labelledby="case-seller-title">
-            <div class="case-copy">
-              <h3 id="case-seller-title" data-en="AI assistant for WB/Ozon sellers (demo)">AI-помощник селлера WB/Ozon (демо)</h3>
-              <p class="case-summary" data-en="See what to restock, where margins fell and which competitors charge less. Items with incomplete data are flagged separately.">В сводке видно, что пора пополнить, где упала маржа и какие товары у конкурентов дешевле. Позиции с неполными данными отмечены отдельно.</p>
-              <span class="case-link-label"><span data-en="Open the morning report">Открыть утреннюю сводку</span> <span aria-hidden="true">↗</span></span>
+          </article>
+          <article class="project hero-rise buyer" aria-labelledby="case-buyer-title">
+            <div class="project-head">
+              <p class="project-stack" data-en="Take-home project · React / TypeScript">Тестовое задание · React / TypeScript</p>
+              <h3 id="case-buyer-title" data-en="B2B buyer portal">Кабинет покупателя B2B</h3>
             </div>
-            <div class="case-preview case-stats">
-              <strong data-en="Demo data · 36 SKUs">Демо-данные · 36 SKU</strong>
-              <span data-en="8 at risk of running out">8 с риском дефицита</span>
+            <div class="project-picture"><img src="assets/order.jpg" width="1180" height="554" alt="" /></div>
+            <div class="project-info">
+              <p data-en="I built a portal that shows why the invoice covers 9 out of 10 items. At 390 px, I fixed a layout issue so the same product name takes up 2 lines instead of 9.">В кабинете видно, что в счёт попали 9 позиций из 10, а десятую ещё подбирают. Исправил вёрстку на телефоне. При ширине 390 пикселей то же название товара занимает 2 строки вместо 9.</p>
+              <div class="project-links">
+                <a class="project-open" href="https://riydzaki.github.io/buyer-cabinet-demo/" data-en="Open portal" data-en-label="Open the buyer portal demo" aria-label="Открыть демо кабинета покупателя">Открыть кабинет</a>
+                <a href="https://github.com/riydzaki/buyer-cabinet-demo" data-en="Source" data-en-label="Buyer portal source code" aria-label="Код кабинета покупателя">Код</a>
+                <a href="https://github.com/riydzaki/buyer-cabinet-demo/blob/main/tests/order.test.mjs" data-en="Tests" data-en-label="Buyer portal tests" aria-label="Тесты кабинета покупателя">Тесты</a>
+              </div>
             </div>
-          </a>
+          </article>
+        </div>
+        <div class="more-projects">
+          <h2 data-en="More projects">Другие проекты</h2>
+          <a class="profile-link" href="./sites/" data-en="Website demos">Демо сайтов</a>
         </div>
         <div class="case-grid">
           <a class="case-card case-feature hero-rise" style="--delay: 145ms;" href="#pipeline" aria-labelledby="case-leads-title case-leads-link">
@@ -1646,8 +1800,9 @@
 
   <footer>
     <div class="container footer-inner">
-      <span data-en="Ivan · n8n and Python automation">Иван · Автоматизация на n8n и Python</span>
+      <span data-en="Ivan Frolov · Python, TypeScript, n8n">Иван Фролов · Python, TypeScript, n8n</span>
       <div class="footer-links">
+        <a href="./sites/" data-en="Web design">Сайты и вёрстка</a>
         <a href="https://github.com/riydzaki" target="_blank" rel="noopener noreferrer" data-en="GitHub profile">Профиль GitHub</a>
         <a href="https://github.com/riydzaki/n8n-py" target="_blank" rel="noopener noreferrer" data-en="Repository and tests">Репозиторий и тесты</a>
         <a href="#top" data-en="Back to top">Наверх</a>
